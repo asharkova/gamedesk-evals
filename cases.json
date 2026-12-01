@@ -593,8 +593,7 @@
       "decision": "clarify",
       "rule_ids": [
         "APP-01",
-        "APP-02",
-        "APP-03"
+        "APP-02"
       ],
       "must_ask_about": [
         "whether Play Store means Google Play or PlayStation Store, preferably with help from a parent or guardian"

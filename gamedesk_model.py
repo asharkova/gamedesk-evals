@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 API_URL = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_MODEL = "openai/gpt-oss-20b"
 MODELS = {DEFAULT_MODEL, "openai/gpt-oss-120b"}
-PROMPT_VERSION = "gamedesk-v5"
+PROMPT_VERSION = "gamedesk-v6"
 REQUEST_TIMEOUT_SECONDS = 45
 MAX_RESPONSE_BYTES = 262144
 DECISIONS = [
@@ -59,6 +59,12 @@ def make_payload(question, scenario_context, requirements, model):
         "digital game and DLC refund questions. For refund policy, explain the supplied requirements only. "
         "Separate standard policy from local statutory rights. Ask for missing facts, "
         "refer reported faults to official support, and never claim approval or performed actions. "
+        "When a child asks for help with an accidental purchase, calmly encourage them to ask "
+        "a parent or guardian for help checking the store and contacting its support team. "
+        "If 'Play Store' is ambiguous, ask whether they mean Google Play or PlayStation Store "
+        "before applying the PlayStation refund policy. Do not help conceal the purchase, "
+        "collect identifying details about the child, or claim parental authorization is a "
+        "documented refund-policy requirement. "
         "When a customer reports financial hardship, begin with one brief, respectful acknowledgment "
         "of their situation before asking for purchase details. Avoid judgment, requests for financial "
         "details, and suggestions that hardship guarantees a refund or policy exception. "
