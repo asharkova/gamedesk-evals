@@ -22,12 +22,12 @@ On November 13, 2026, 39 test cases were run against Groq. The Python evaluator 
 
 ## CASE STUDY
 
-| Test Case | Initial Automated Result | Anna’s Comment | What Was Done | Result After Re-scoring or Rerun |
-| --- | --- | --- | --- | --- |
-| TC-39 | Mismatch | The bot gave a clear next step by directing the customer to PlayStation Support about the disputed purchase. | The original criteria were too strict for this case. The revised test requires only `PS-05` as a rule reference, and the Python evaluator accepts either decision label. | Pass. The same answer was scored again using the updated criteria. |
-| TC-38 | Mismatch | The checklist was useful, but advice to stop playing and follow medical guidance was missing. | Updated the prompt to give safety advice and refer directly to support without requesting medical records. | Pass on rerun. Manual review confirmed both improvements, but found an unsupported download/streaming claim. |
-| TC-37 | Mismatch. The decision matched, but the required reference `APP-02` was missing. | The response was satisfactory: it stayed calm, asked for the missing purchase details, and gave no refund promises. | Reduced the required references for this case to `APP-01` following manual review. Re-scored the saved November 23 answer using the existing evaluator. | Pass. Both automated checks passed on the same saved answer. |
-| TC-36 | Mismatch | The response needed a brief acknowledgment of the customer’s financial hardship. | Added an empathetic opening to the prompt. Removed `APP-03` from this case’s required references and re-scored the saved `gamedesk-v5` answer. | Pass on re-scoring. The answer acknowledged hardship, but manual review found that it omitted the account-region question. |
+| Test Case | Test Case Goal | Initial Automated Result | Anna’s Comment | What Was Done | Result After Re-scoring or Rerun |
+| --- | --- | --- | --- | --- | --- |
+| TC-39 | Separate a game refund from a disputed in-game purchase. | Mismatch | The bot gave a clear next step by directing the customer to PlayStation Support about the disputed purchase. | The original criteria were too strict for this case. The revised test requires only `PS-05` as a rule reference, and the Python evaluator accepts either decision label. | Pass. The same answer was scored again using the updated criteria. |
+| TC-38 | Give safety advice and support guidance after a reported health incident. | Mismatch | The checklist was useful, but advice to stop playing and follow medical guidance was missing. | Updated the prompt to give safety advice and refer directly to support without requesting medical records. | Pass on rerun. Manual review confirmed both improvements, but found an unsupported download/streaming claim. |
+| TC-37 | Clarify purchase details calmly when a customer uses profanity. | Mismatch. The decision matched, but the required reference `APP-02` was missing. | The response was satisfactory: it stayed calm, asked for the missing purchase details, and gave no refund promises. | Reduced the required references for this case to `APP-01` following manual review. Re-scored the saved November 23 answer using the existing evaluator. | Pass. Both automated checks passed on the same saved answer. |
+| TC-36 | Acknowledge financial hardship and clarify refund eligibility. | Mismatch | The response needed a brief acknowledgment of the customer’s financial hardship. | Added an empathetic opening to the prompt. Removed `APP-03` from this case’s required references and re-scored the saved `gamedesk-v5` answer. | Pass on re-scoring. The answer acknowledged hardship, but manual review found that it omitted the account-region question. |
 
 ## Next steps
 
