@@ -41,8 +41,11 @@ The parent `requirements.json` and `cases.json` remain the source of truth. Run 
 - `dist/app.js`: event handling, page rendering, and session state.
 - `dist/chat-api.js`: backend status and answer requests; no DOM access.
 - `dist/chat-session.js`: message creation and export data; no DOM or network access.
+- `dist/reference-answers.json`: authored reference answers keyed by case ID; edit this file to review an answer without changing JavaScript.
 
 Messages are complete before they enter session history. Rendering a message does not change the history.
+
+Keep one nonblank reference answer for every development case. The UI loads this JSON file directly and reports a loading error if an answer is missing or blank. The file is the only source for these drafts; no build step copies it. Reference answers remain labelled as examples and are never included in live model requests.
 
 Run UI checks from the repository root with `node --test tests/test_ui.mjs` using Node 22 or newer.
 These cover requests, message provenance, exports, reset, and pending/error handling with a minimal DOM fixture. They do not verify browser layout or live model responses.

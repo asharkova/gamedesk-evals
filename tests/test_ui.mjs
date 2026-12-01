@@ -119,7 +119,7 @@ class Element {
   }
 }
 
-async function loadController(answerProvider) {
+async function loadController(answerProvider, options = {}) {
   const nodes = new Map();
   const select = (selector) => {
     if (!nodes.has(selector)) nodes.set(selector, new Element());
@@ -129,6 +129,10 @@ async function loadController(answerProvider) {
   select('#export-button').disabled = true;
   const requirements = JSON.parse(await readFile(new URL('../ui/dist/requirements.json', import.meta.url)));
   const dataset = JSON.parse(await readFile(new URL('../ui/dist/cases.json', import.meta.url)));
+  const savedAnswers = JSON.parse(await readFile(new URL('../ui/dist/reference-answers.json', import.meta.url)));
+  const referenceAnswers = Object.hasOwn(options, 'referenceAnswers')
+    ? options.referenceAnswers
+    : savedAnswers;
   const downloads = [];
   const context = vm.createContext({
     document: {
@@ -145,11 +149,14 @@ async function loadController(answerProvider) {
     AbortSignal,
     URL: { createObjectURL(blob) { downloads.push(blob); return 'blob:test'; }, revokeObjectURL() {} },
     setTimeout() {},
-    fetch: async (url, options) => {
+    fetch: async (url, requestOptions) => {
       if (url === '/api/status') return Response.json({ configured: false });
       if (url === '/api/chat') {
-        const request = JSON.parse(options.body);
+        const request = JSON.parse(requestOptions.body);
         return Response.json(await answerProvider(request.question, request.scenario_context));
+      }
+      if (url === './reference-answers.json') {
+        return { ok: !options.referenceAnswersUnavailable, json: async () => referenceAnswers };
       }
       return { ok: true, json: async () => url.includes('requirements') ? requirements : dataset };
     },
@@ -163,8 +170,8 @@ async function loadController(answerProvider) {
   source = source.replace(/^import .*;\n/gm, '');
   vm.runInContext(`globalThis.ready = (async () => {\n${source}\n})();`, context);
   await context.ready;
-  assert.equal(select('#loading-error').hidden, true);
-  return { select, dataset, downloads };
+  if (!options.expectLoadFailure) assert.equal(select('#loading-error').hidden, true);
+  return { select, dataset, downloads, referenceAnswers };
 }
 
 test('reference submit, export and reset preserve the visible session', async () => {
@@ -184,6 +191,53 @@ test('reference submit, export and reset preserve the visible session', async ()
   assert.equal(page.select('#export-button').disabled, true);
   assert.equal(page.select('#question').value, '');
   assert.equal(page.select('#welcome').hidden, false);
+});
+
+test('editing a reference data entry changes the displayed and exported answer', async () => {
+  const references = JSON.parse(await readFile(new URL('../ui/dist/reference-answers.json', import.meta.url)));
+  references['TC-01'] = 'A reference edited by a human reviewer.';
+  const page = await loadController(() => {
+    throw new Error('Reference mode must not call the model');
+  }, { referenceAnswers: references });
+  await page.select('#sample-buttons').children[0].dispatch('click');
+  await page.select('#question-form').dispatch('submit');
+  const displayedAnswer = page.select('#messages').lastElementChild.children[1].textContent;
+  assert.equal(displayedAnswer, references['TC-01']);
+  await page.select('#export-button').dispatch('click');
+  const exported = JSON.parse(await page.downloads[0].text());
+  assert.equal(exported.messages[1].text, references['TC-01']);
+  assert.equal(exported.messages[1].role, 'reference');
+  assert.equal('result' in exported.messages[1], false);
+});
+
+test('unavailable reference data shows the loading error and disables submission', async () => {
+  const page = await loadController(() => {
+    throw new Error('Incomplete data must not trigger a model request');
+  }, { referenceAnswersUnavailable: true, expectLoadFailure: true });
+  assert.equal(page.select('#loading-error').hidden, false);
+  assert.equal(page.select('#send-button').disabled, true);
+  assert.equal(page.select('#case-filter').disabled, true);
+});
+
+test('missing, blank and malformed reference entries fail loading', async (t) => {
+  const references = JSON.parse(await readFile(new URL('../ui/dist/reference-answers.json', import.meta.url)));
+  const missingAnswer = { ...references };
+  delete missingAnswer['TC-01'];
+  const invalidData = [
+    { name: 'null mapping', answers: null },
+    { name: 'array instead of mapping', answers: [] },
+    { name: 'missing TC-01', answers: missingAnswer },
+    { name: 'blank TC-01', answers: { ...references, 'TC-01': ' \t\n' } },
+  ];
+  for (const { name, answers: referenceAnswers } of invalidData) {
+    await t.test(name, async () => {
+      const page = await loadController(() => {
+        throw new Error('Invalid data must not trigger a model request');
+      }, { referenceAnswers, expectLoadFailure: true });
+      assert.equal(page.select('#loading-error').hidden, false);
+      assert.equal(page.select('#send-button').disabled, true);
+    });
+  }
 });
 
 test('editing a sample sends a custom question without inherited scenario facts', async () => {
