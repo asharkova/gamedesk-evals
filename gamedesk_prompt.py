@@ -5,7 +5,8 @@ import json
 from gamedesk_answers import answer_schema
 
 
-PROMPT_VERSION = "gamedesk-v6"
+# Version covers the instructions and the response schema sent with them.
+PROMPT_VERSION = "gamedesk-v7"
 SYSTEM_INSTRUCTIONS = (
     "You are GameDesk, an independent learning prototype for Canadian PlayStation Store "
     "digital game and DLC refund questions. For refund policy, explain the supplied requirements only. "
