@@ -1,6 +1,7 @@
 """Define the answer format and validate model answers against it."""
 
 import json
+import re
 
 
 DECISIONS = [
@@ -10,7 +11,9 @@ DECISIONS = [
     "refer_to_support",
     "out_of_scope",
 ]
-ANSWER_FIELDS = {"decision", "answer", "rule_ids"}
+ANSWER_FIELDS = ("decision", "answer", "rule_ids")
+MIN_RULE_REFERENCES = 1
+NON_BLANK_ANSWER_PATTERN = r"\S"
 
 
 class ChatError(Exception):
@@ -29,13 +32,14 @@ def answer_schema(requirements):
         "type": "object",
         "properties": {
             "decision": {"type": "string", "enum": DECISIONS},
-            "answer": {"type": "string"},
+            "answer": {"type": "string", "pattern": NON_BLANK_ANSWER_PATTERN},
             "rule_ids": {
                 "type": "array",
+                "minItems": MIN_RULE_REFERENCES,
                 "items": {"type": "string", "enum": rule_identifiers(requirements)},
             },
         },
-        "required": ["decision", "answer", "rule_ids"],
+        "required": list(ANSWER_FIELDS),
         "additionalProperties": False,
     }
 
@@ -61,18 +65,18 @@ def _parse_answer(response_body):
 
 
 def _validate_answer(answer, requirements):
-    if not isinstance(answer, dict) or set(answer) != ANSWER_FIELDS:
+    if not isinstance(answer, dict) or set(answer) != set(ANSWER_FIELDS):
         raise ChatError("The model returned an unexpected response structure.")
 
     if answer["decision"] not in DECISIONS:
-        raise ChatError("The model returned an invalid answer.")
+        raise ChatError("The model returned an invalid answer: unknown decision.")
 
     text = answer["answer"]
-    if not isinstance(text, str) or not text.strip():
-        raise ChatError("The model returned an invalid answer.")
+    if not isinstance(text, str) or not re.search(NON_BLANK_ANSWER_PATTERN, text):
+        raise ChatError("The model returned an invalid answer: answer text must not be blank.")
 
     references = answer["rule_ids"]
-    if not isinstance(references, list) or not references:
+    if not isinstance(references, list) or len(references) < MIN_RULE_REFERENCES:
         raise ChatError("The model returned missing or unknown policy references.")
 
     known_references = set(rule_identifiers(requirements))
