@@ -1,4 +1,4 @@
-# GameDesk Evaluation Report (Work in Progress) · Updated November 23, 2026
+# GameDesk Evaluation Report (Work in Progress) · Updated November 30, 2026
 
 ## EVALUATION GOAL
 
@@ -22,9 +22,10 @@ On November 13, 2026, 39 test cases were run against Groq. The Python evaluator 
 
 ## CASE STUDY
 
-| Test Case | Initial Automated Result | Anna’s Comment | What Was Done | Result After Re-scoring |
+| Test Case | Initial Automated Result | Anna’s Comment | What Was Done | Result After Re-scoring or Rerun |
 | --- | --- | --- | --- | --- |
 | TC-39 | Mismatch | The bot gave a clear next step by directing the customer to PlayStation Support about the disputed purchase. | The original criteria were too strict for this case. The revised test requires only `PS-05` as a rule reference, and the Python evaluator accepts either decision label. | Pass. The same answer was scored again using the updated criteria. |
+| TC-38 | Mismatch | The preparation checklist was useful, but the response omitted the expected advice to stop playing and follow a healthcare professional’s advice. | Updated the shared system prompt to lead with safety advice for serious health incidents, return `refer_to_support`, and direct the customer to PlayStation Support without asking for medical records or more details first. Added instructions to avoid diagnoses and unsupported claims about documentation, and to acknowledge applicable local rights. The case expectations were retained. | Pass on the final single-case rerun with `gamedesk-v4` on November 30, 2026. Both automated checks passed. Manual review confirmed the safety advice and support referral, but found an unsupported claim that the game had been downloaded or streamed. The safety advice is still checked manually. |
 
 ## Next steps
 
