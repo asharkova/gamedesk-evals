@@ -624,8 +624,7 @@
       "decision": "clarify",
       "rule_ids": [
         "APP-01",
-        "APP-02",
-        "APP-03"
+        "APP-02"
       ],
       "must_ask_about": [
         "purchase storefront",

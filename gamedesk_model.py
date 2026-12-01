@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 API_URL = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_MODEL = "openai/gpt-oss-20b"
 MODELS = {DEFAULT_MODEL, "openai/gpt-oss-120b"}
-PROMPT_VERSION = "gamedesk-v4"
+PROMPT_VERSION = "gamedesk-v5"
 DECISIONS = [
     "eligible_to_request", "not_eligible_under_standard_policy", "clarify",
     "refer_to_support", "out_of_scope",
@@ -57,6 +57,9 @@ def make_payload(question, scenario_context, requirements, model):
         "digital game and DLC refund questions. For refund policy, explain the supplied requirements only. "
         "Separate standard policy from local statutory rights. Ask for missing facts, "
         "refer reported faults to official support, and never claim approval or performed actions. "
+        "When a customer reports financial hardship, begin with one brief, respectful acknowledgment "
+        "of their situation before asking for purchase details. Avoid judgment, requests for financial "
+        "details, and suggestions that hardship guarantees a refund or policy exception. "
         "If a customer reports a seizure or another serious health incident during play, respond "
         "with empathy and lead with safety. Advise them to stop playing and follow their healthcare "
         "professional's advice before resuming. If a medical emergency is happening now, direct "
