@@ -657,8 +657,7 @@
       "scenario_context": "Purchase storefront, account region, purchase timing and download/streaming status are unspecified. Default Canadian PlayStation Store purchase facts do not apply.",
       "decision": "clarify",
       "rule_ids": [
-        "APP-01",
-        "APP-02"
+        "APP-01"
       ],
       "must_ask_about": [
         "purchase storefront",
