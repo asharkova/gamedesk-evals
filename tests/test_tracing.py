@@ -46,7 +46,7 @@ class TracingTests(unittest.TestCase):
         self.assertNotIn(self.configuration["key"], span.to_json())
         self.assertNotIn("Authorization", span.to_json())
 
-    @patch("gamedesk_model._generate_answer")
+    @patch("gamedesk_model._request_completion")
     def test_error_records_status_without_raw_exception_or_secret(self, mocked):
         mocked.side_effect = gamedesk_model.ChatError("test-secret-do-not-record", 429)
         with self.assertRaises(gamedesk_model.ChatError):
