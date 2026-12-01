@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import gamedesk_tracing
 import gamedesk_model
+import gamedesk_groq
 
 try:
     from opentelemetry.sdk.trace import TracerProvider
@@ -29,7 +30,7 @@ class TracingTests(unittest.TestCase):
         self.patch.stop()
         self.provider.shutdown()
 
-    @patch("gamedesk_model.urlopen")
+    @patch("gamedesk_groq.urlopen")
     def test_success_has_prompt_answer_and_ids_without_headers_or_key(self, mocked):
         answer = {"decision": "clarify", "answer": "When did you buy it?", "rule_ids": ["APP-01"]}
         mocked.return_value = io.BytesIO(json.dumps({"choices": [{"message": {"content": json.dumps(answer)}, "finish_reason": "stop"}]}).encode())
@@ -46,7 +47,7 @@ class TracingTests(unittest.TestCase):
         self.assertNotIn(self.configuration["key"], span.to_json())
         self.assertNotIn("Authorization", span.to_json())
 
-    @patch("gamedesk_model._request_completion")
+    @patch("gamedesk_model.request_completion")
     def test_error_records_status_without_raw_exception_or_secret(self, mocked):
         mocked.side_effect = gamedesk_model.ChatError("test-secret-do-not-record", 429)
         with self.assertRaises(gamedesk_model.ChatError):

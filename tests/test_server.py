@@ -5,6 +5,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 import gamedesk_model
+import gamedesk_groq
 
 
 class ModelConnectionTests(unittest.TestCase):
@@ -26,14 +27,14 @@ class ModelConnectionTests(unittest.TestCase):
         self.assertNotIn("expected", json.dumps(payload))
         self.assertTrue(payload["response_format"]["json_schema"]["strict"])
 
-    @patch("gamedesk_model.urlopen")
+    @patch("gamedesk_groq.urlopen")
     def test_missing_key_does_not_call_provider(self, mocked):
         with self.assertRaises(gamedesk_model.ChatError) as error:
             gamedesk_model.generate_answer("Question", "", {**self.configuration, "key": ""}, self.requirements)
         self.assertEqual(error.exception.status, 503)
         mocked.assert_not_called()
 
-    @patch("gamedesk_model.urlopen")
+    @patch("gamedesk_groq.urlopen")
     def test_success_records_actual_model_metadata(self, mocked):
         mocked.return_value = self.response()
         result = gamedesk_model.generate_answer("Question", "", self.configuration, self.requirements)
@@ -42,44 +43,44 @@ class ModelConnectionTests(unittest.TestCase):
         self.assertFalse(result["evaluation_run"])
         self.assertGreaterEqual(result["latency_ms"], 0)
         request = mocked.call_args.args[0]
-        self.assertEqual(request.full_url, gamedesk_model.API_URL)
+        self.assertEqual(request.full_url, gamedesk_groq.API_URL)
         self.assertNotIn(self.configuration["key"], request.data.decode())
         self.assertNotIn(self.configuration["key"], json.dumps(result))
 
-    @patch("gamedesk_model.urlopen")
+    @patch("gamedesk_groq.urlopen")
     def test_rate_limit_is_not_retried_or_replaced_with_reference(self, mocked):
-        mocked.side_effect = HTTPError(gamedesk_model.API_URL, 429, "rate limited", {}, None)
+        mocked.side_effect = HTTPError(gamedesk_groq.API_URL, 429, "rate limited", {}, None)
         with self.assertRaises(gamedesk_model.ChatError) as error:
             gamedesk_model.generate_answer("Question", "", self.configuration, self.requirements)
         self.assertEqual(error.exception.status, 429)
         self.assertEqual(mocked.call_count, 1)
 
-    @patch("gamedesk_model.urlopen")
+    @patch("gamedesk_groq.urlopen")
     def test_provider_error_does_not_expose_secret(self, mocked):
-        mocked.side_effect = HTTPError(gamedesk_model.API_URL, 401, "test-key-not-real", {}, None)
+        mocked.side_effect = HTTPError(gamedesk_groq.API_URL, 401, "test-key-not-real", {}, None)
         with self.assertRaises(gamedesk_model.ChatError) as error:
             gamedesk_model.generate_answer("Question", "", self.configuration, self.requirements)
         self.assertNotIn(self.configuration["key"], str(error.exception))
 
-    @patch("gamedesk_model.urlopen")
+    @patch("gamedesk_groq.urlopen")
     def test_unknown_policy_reference_is_rejected(self, mocked):
         mocked.return_value = self.response({**self.result, "rule_ids": ["INVENTED-01"]})
         with self.assertRaises(gamedesk_model.ChatError):
             gamedesk_model.generate_answer("Question", "", self.configuration, self.requirements)
 
-    @patch("gamedesk_model.urlopen")
+    @patch("gamedesk_groq.urlopen")
     def test_truncated_response_is_rejected(self, mocked):
         mocked.return_value = self.response(finish_reason="length")
         with self.assertRaises(gamedesk_model.ChatError):
             gamedesk_model.generate_answer("Question", "", self.configuration, self.requirements)
 
-    @patch("gamedesk_model.urlopen")
+    @patch("gamedesk_groq.urlopen")
     def test_unsupported_model_does_not_call_provider(self, mocked):
         with self.assertRaises(gamedesk_model.ChatError):
             gamedesk_model.generate_answer("Question", "", {**self.configuration, "model": "unsupported"}, self.requirements)
         mocked.assert_not_called()
 
-    @patch("gamedesk_model.urlopen")
+    @patch("gamedesk_groq.urlopen")
     def test_invalid_answers_preserve_actionable_errors(self, mocked):
         invalid_answers = [
             ([], "unexpected response structure"),
@@ -98,7 +99,7 @@ class ModelConnectionTests(unittest.TestCase):
                 with self.assertRaisesRegex(gamedesk_model.ChatError, message):
                     gamedesk_model.generate_answer("Question", "", self.configuration, self.requirements)
 
-    @patch("gamedesk_model.urlopen")
+    @patch("gamedesk_groq.urlopen")
     def test_unreadable_completions_are_rejected(self, mocked):
         completions = [
             b"not JSON", b"{}", b'{"choices": []}', b'{"choices": null}',
@@ -110,11 +111,11 @@ class ModelConnectionTests(unittest.TestCase):
                 with self.assertRaisesRegex(gamedesk_model.ChatError, "unreadable response"):
                     gamedesk_model.generate_answer("Question", "", self.configuration, self.requirements)
 
-    @patch("gamedesk_model.urlopen")
+    @patch("gamedesk_groq.urlopen")
     def test_transport_failures_keep_status_and_do_not_retry(self, mocked):
         failures = [
-            (HTTPError(gamedesk_model.API_URL, 403, "forbidden", {}, None), 503),
-            (HTTPError(gamedesk_model.API_URL, 500, "server error", {}, None), 502),
+            (HTTPError(gamedesk_groq.API_URL, 403, "forbidden", {}, None), 503),
+            (HTTPError(gamedesk_groq.API_URL, 500, "server error", {}, None), 502),
             (URLError("offline"), 502),
             (TimeoutError(), 504),
         ]
@@ -127,14 +128,14 @@ class ModelConnectionTests(unittest.TestCase):
                 self.assertEqual(error.exception.status, status)
                 self.assertEqual(mocked.call_count, 1)
 
-    @patch("gamedesk_model.urlopen")
+    @patch("gamedesk_groq.urlopen")
     def test_oversized_completion_is_rejected(self, mocked):
         mocked.return_value = io.BytesIO(b" " * 262145)
         with self.assertRaisesRegex(gamedesk_model.ChatError, "oversized response"):
             gamedesk_model.generate_answer("Question", "", self.configuration, self.requirements)
 
     @patch("gamedesk_model.time.monotonic", side_effect=[10, 10.125])
-    @patch("gamedesk_model.urlopen")
+    @patch("gamedesk_groq.urlopen")
     def test_result_preserves_metadata_and_latency(self, mocked, clock):
         mocked.return_value = self.response()
         result = gamedesk_model.generate_answer("Question", "", self.configuration, self.requirements)
@@ -150,7 +151,7 @@ class ModelConnectionTests(unittest.TestCase):
 
     @patch("gamedesk_model.trace_model_call")
     @patch("gamedesk_model.make_payload", wraps=gamedesk_model.make_payload)
-    @patch("gamedesk_model.urlopen")
+    @patch("gamedesk_groq.urlopen")
     def test_tracing_records_the_single_payload_sent_to_provider(self, mocked, build_payload, trace_call):
         mocked.return_value = self.response()
         trace = trace_call.return_value.__enter__.return_value
