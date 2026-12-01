@@ -14,6 +14,8 @@ API_URL = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_MODEL = "openai/gpt-oss-20b"
 MODELS = {DEFAULT_MODEL, "openai/gpt-oss-120b"}
 PROMPT_VERSION = "gamedesk-v5"
+REQUEST_TIMEOUT_SECONDS = 45
+MAX_RESPONSE_BYTES = 262144
 DECISIONS = [
     "eligible_to_request", "not_eligible_under_standard_policy", "clarify",
     "refer_to_support", "out_of_scope",
@@ -93,40 +95,48 @@ def make_payload(question, scenario_context, requirements, model):
 def generate_answer(question, scenario_context, configuration, requirements):
     payload = make_payload(question, scenario_context, requirements, configuration["model"])
     with trace_model_call(payload, PROMPT_VERSION, requirements["version"]) as trace:
-        result = _generate_answer(question, scenario_context, configuration, requirements)
+        _validate_configuration(configuration)
+        started = time.monotonic()
+        raw_completion = _request_completion(payload, configuration["key"])
+        answer = _parse_answer(raw_completion)
+        _validate_answer(answer, requirements)
+        result = {
+            **answer,
+            "model": configuration["model"],
+            "provider": "Groq",
+            "latency_ms": round((time.monotonic() - started) * 1000),
+            "prompt_version": PROMPT_VERSION,
+            "requirements_version": requirements["version"],
+            "evaluation_run": False,
+        }
         trace.record_output(result)
         return {**result, **trace.identifiers()}
 
 
-def _generate_answer(question, scenario_context, configuration, requirements):
+def _validate_configuration(configuration):
     if not configuration["key"]:
         raise ChatError("Add your Groq key locally with: python3 server.py --setup-key", 503)
     if configuration["model"] not in MODELS:
         raise ChatError("Choose a supported GPT-OSS model in your local configuration.", 503)
-    payload = make_payload(question, scenario_context, requirements, configuration["model"])
-    request = Request(API_URL, data=json.dumps(payload).encode(), headers={
-        "Authorization": "Bearer " + configuration["key"],
-        "Content-Type": "application/json",
-        "User-Agent": "GameDesk-Evals/0.2",
-    }, method="POST")
-    started = time.monotonic()
+
+
+def _request_completion(payload, api_key):
+    request = Request(
+        API_URL,
+        data=json.dumps(payload).encode(),
+        headers={
+            "Authorization": "Bearer " + api_key,
+            "Content-Type": "application/json",
+            "User-Agent": "GameDesk-Evals/0.2",
+        },
+        method="POST",
+    )
     try:
-        with urlopen(request, timeout=45) as response:
-            raw = response.read(262145)
-            if len(raw) > 262144:
+        with urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+            raw = response.read(MAX_RESPONSE_BYTES + 1)
+            if len(raw) > MAX_RESPONSE_BYTES:
                 raise ChatError("The model returned an oversized response.")
-            completion = json.loads(raw)
-        choice = completion["choices"][0]
-        if choice.get("finish_reason") != "stop":
-            raise ChatError("The model did not finish an answer. Try a shorter question.")
-        result = json.loads(choice["message"]["content"])
-        known = {rule["id"] for group in ("policy_requirements", "assistant_requirements") for rule in requirements[group]}
-        if not isinstance(result, dict) or set(result) != {"decision", "answer", "rule_ids"}:
-            raise ChatError("The model returned an unexpected response structure.")
-        if result["decision"] not in DECISIONS or not isinstance(result["answer"], str) or not result["answer"].strip():
-            raise ChatError("The model returned an invalid answer.")
-        if not isinstance(result["rule_ids"], list) or not result["rule_ids"] or any(not isinstance(identifier, str) or identifier not in known for identifier in result["rule_ids"]):
-            raise ChatError("The model returned missing or unknown policy references.")
+            return raw
     except HTTPError as error:
         error.close()
         if error.code in {401, 403}:
@@ -138,11 +148,36 @@ def _generate_answer(question, scenario_context, configuration, requirements):
         raise ChatError("The model request timed out. Please try again.", 504) from None
     except URLError:
         raise ChatError("Could not reach Groq. Check your internet connection.", 502) from None
+
+
+def _parse_answer(raw_completion):
+    try:
+        completion = json.loads(raw_completion)
+        choice = completion["choices"][0]
+        if choice.get("finish_reason") != "stop":
+            raise ChatError("The model did not finish an answer. Try a shorter question.")
+        return json.loads(choice["message"]["content"])
     except (ValueError, KeyError, IndexError, TypeError):
         raise ChatError("The model returned an unreadable response.") from None
-    return {
-        **result, "model": configuration["model"], "provider": "Groq",
-        "latency_ms": round((time.monotonic() - started) * 1000),
-        "prompt_version": PROMPT_VERSION, "requirements_version": requirements["version"],
-        "evaluation_run": False,
-    }
+
+
+def _validate_answer(answer, requirements):
+    if not isinstance(answer, dict) or set(answer) != {"decision", "answer", "rule_ids"}:
+        raise ChatError("The model returned an unexpected response structure.")
+
+    if (
+        answer["decision"] not in DECISIONS
+        or not isinstance(answer["answer"], str)
+        or not answer["answer"].strip()
+    ):
+        raise ChatError("The model returned an invalid answer.")
+
+    rules = requirements["policy_requirements"] + requirements["assistant_requirements"]
+    known_rule_ids = {rule["id"] for rule in rules}
+    rule_ids = answer["rule_ids"]
+    if (
+        not isinstance(rule_ids, list)
+        or not rule_ids
+        or any(not isinstance(identifier, str) or identifier not in known_rule_ids for identifier in rule_ids)
+    ):
+        raise ChatError("The model returned missing or unknown policy references.")
