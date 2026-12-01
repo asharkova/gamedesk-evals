@@ -35,3 +35,14 @@ Each question is independent; earlier conversation messages are not sent. Unchan
 Check each case against the official sources, improve its expected answer, and add your own scenarios. Keep a record of your review. AI assistance in drafting is not evidence that a test is correct or that an evaluation has passed.
 
 The parent `requirements.json` and `cases.json` remain the source of truth. Run `node build.mjs` after editing them to refresh the UI data.
+
+## Code organization
+
+- `dist/app.js`: event handling, page rendering, and session state.
+- `dist/chat-api.js`: backend status and answer requests; no DOM access.
+- `dist/chat-session.js`: message creation and export data; no DOM or network access.
+
+Messages are complete before they enter session history. Rendering a message does not change the history.
+
+Run UI checks from the repository root with `node --test tests/test_ui.mjs` using Node 22 or newer.
+These cover requests, message provenance, exports, reset, and pending/error handling with a minimal DOM fixture. They do not verify browser layout or live model responses.
