@@ -36,4 +36,6 @@ On November 13, 2026, 39 test cases were run against Groq. The Python evaluator 
 
 ## Next steps
 
-More test case reviews are coming soon.
+- Continue reviewing the remaining test cases.
+- Add configurable repeated runs per scenario to measure per-scenario pass rates and response variability.
+- Review all 39 responses from the first Groq run on November 13, 2026, and calculate the false-approval rate. Confirm that the saved results correspond to the run with 29/39 matching decisions.
