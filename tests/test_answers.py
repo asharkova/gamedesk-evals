@@ -53,6 +53,18 @@ class AnswerContractTests(unittest.TestCase):
                 answer = {**self.answer, "answer": text}
                 self.assertEqual(self.parse(answer), answer)
 
+    def test_schema_pattern_accepts_complete_spaced_and_multiline_answers(self):
+        pattern = self.schema["properties"]["answer"]["pattern"]
+        for text in (
+            "I can’t access or show your payment details.",
+            "First sentence.\nSecond sentence.",
+            " Вопрос о возврате ",
+        ):
+            with self.subTest(text=text):
+                self.assertIsNotNone(re.fullmatch(pattern, text))
+                answer = {**self.answer, "answer": text}
+                self.assertEqual(self.parse(answer), answer)
+
     def test_schema_and_runtime_require_exactly_the_answer_fields(self):
         expected_fields = {"decision", "answer", "rule_ids"}
         self.assertEqual(set(self.schema["properties"]), expected_fields)

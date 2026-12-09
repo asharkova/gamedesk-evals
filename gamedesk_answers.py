@@ -13,7 +13,7 @@ DECISIONS = [
 ]
 ANSWER_FIELDS = ("decision", "answer", "rule_ids")
 MIN_RULE_REFERENCES = 1
-NON_BLANK_ANSWER_PATTERN = r"\S"
+NON_BLANK_ANSWER_PATTERN = r"^[\s\S]*\S[\s\S]*$"
 
 
 class ChatError(Exception):

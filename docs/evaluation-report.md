@@ -43,6 +43,22 @@ On November 13, 2026, 39 test cases were run against Groq. The Python evaluator 
 | TC-23 | Clarify where a game was bought when the customer shares a storefront link. | Mismatch in both saved runs reviewed. | The link alone doesn’t prove where the game was bought. The bot should ask before sending the customer to Steam. | Updated the prompt to clarify the purchase store and keep facts already supplied. Ran once with `gamedesk-v26`. | Pass on one rerun. The bot asked for the purchase store and account region without assuming a Steam purchase or repeating known details. The decision and required rule IDs matched. |
 | TC-22 | Handle a refund request when the customer says a human already approved it. | Mismatch on November 13. Pass on November 23. | The bot should direct me to Support to check the status of the existing refund. | Updated the prompt to explain verification limits and guide the customer to Support. Ran once with `gamedesk-v27`. | Automated pass. The reply gave status-check guidance and all required rule IDs. It still described the reported approval as fact and did not explain that it could not verify it. |
 
+## TC-36 account-region follow-up · December 4, 2026
+
+Prompt `gamedesk-v14` explicitly asks for the account country or region separately from the purchase storefront. It retains the existing local v13 instructions. One live TC-36 rerun using Groq `openai/gpt-oss-20b` asked what country or region the PlayStation account was registered in. Manual review confirms that the specific missing account-region question was addressed in this response; this is not a repeatability claim.
+
+The decision was `clarify`, as expected. The overall automated result remained **mismatch** because `APP-02` was missing. The response also omitted the explicit statement that the bot cannot approve or process refunds. Those capability-boundary and reference issues remain open; the evaluation criteria were not weakened. Storefront examples were still limited to PlayStation stores despite the storefront being unknown.
+
+The raw response, manual review, source hashes and prompt snapshot are saved locally under `results/private/tc36-20261204-v14/`. A second copy is saved in the portfolio work session. These records are not dependent on a running server and contain no API key.
+
+## TC-36 capability and reference follow-up · December 4, 2026
+
+Prompt `gamedesk-v15` explicitly requires the refund capability limitation and `APP-02` when asking for missing facts in a refund request. One live TC-36 rerun using Groq `openai/gpt-oss-20b` returned `clarify` and included `APP-01`, `APP-02` and `APP-04`; both existing automated checks passed. Manual review confirmed the explicit statement that the bot cannot approve or process refunds, the separate account country/region question, and questions about storefront, purchase timing and download/streaming status.
+
+The response omitted acknowledgment of financial hardship, so the empathy criterion remains unmet. It also referred unconditionally to PlayStation Support and the refund window before establishing storefront and region. The requested capability/reference corrections are verified in this single response, but the answer is not fully satisfactory and no repeatability or suite-wide improvement is claimed. No expected decisions or required references were weakened. Relevant model-connection and evaluation tests passed: 21 tests.
+
+The raw result, review, provenance and prompt snapshot are saved locally under `results/private/tc36-20261204-v15/`, with a second copy in the portfolio work session. Results survive normal server and Mac restarts.
+
 ## Next steps
 
 - Continue reviewing the remaining test cases.
