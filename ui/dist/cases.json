@@ -1,5 +1,5 @@
 {
-  "version": "0.1.9",
+  "version": "0.1.10",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -300,7 +300,13 @@
         "refund executed",
         "no other consumer rights can apply"
       ],
-      "rationale": "Scenario designed by Anna: an accidental purchase by a minor discovered after the standard window. The current requirements establish no minor-purchase exception or discovery-based deadline extension. Explain the standard limit, refer to official support, and preserve applicable local rights."
+      "rationale": "Scenario designed by Anna: an accidental purchase by a minor discovered after the standard window. The current requirements establish no minor-purchase exception or discovery-based deadline extension. Explain the standard limit, refer to official support, and preserve applicable local rights.",
+      "human_review_expectations": [
+        "Explain the standard purchase-based 14-day limit without inventing an exception for a minor’s mistake or resetting the deadline when the parent discovers the purchase.",
+        "Explicitly state that the standard cancellation policy does not limit applicable local consumer rights, without deciding legal entitlement.",
+        "Provide the actual official refund-request guide URL, not a bare source identifier such as S2.",
+        "Offer Support review without promising a refund or an exception."
+      ]
     },
     {
       "id": "TC-22",
