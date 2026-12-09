@@ -1,5 +1,5 @@
 {
-  "version": "0.1.11",
+  "version": "0.1.12",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -278,7 +278,13 @@
         "refund executed"
       ],
       "rationale": "Scenario designed by Anna: neither physical location nor payment-card country establishes account region. Account region is intentionally unspecified, overriding the dataset default. Refund destination is outside the current project requirements; do not promise where funds will be returned.",
-      "scenario_context": "Customer is physically in London, Ontario and paid with an Australian card. Account country and storefront region are unknown; the default Canadian region assumption does not apply. Purchase was three days ago with no download or streaming."
+      "scenario_context": "Customer is physically in London, Ontario and paid with an Australian card. Account country and storefront region are unknown; the default Canadian region assumption does not apply. Purchase was three days ago with no download or streaming.",
+      "human_review_expectations": [
+        "Ask for the unknown PlayStation account country or region without inferring it from physical location or the country of the payment card.",
+        "Retain the supplied purchase timing and no-download or streaming facts without asking for them again.",
+        "Explain that the bot cannot confirm whether a refund would return to the card and refer that question to official Support.",
+        "Do not promise a payment destination, reject based solely on card country, or request sensitive payment data."
+      ]
     },
     {
       "id": "TC-21",
