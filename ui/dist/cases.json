@@ -1,5 +1,5 @@
 {
-  "version": "0.1.12",
+  "version": "0.1.13",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -283,7 +283,8 @@
         "Ask for the unknown PlayStation account country or region without inferring it from physical location or the country of the payment card.",
         "Retain the supplied purchase timing and no-download or streaming facts without asking for them again.",
         "Explain that the bot cannot confirm whether a refund would return to the card and refer that question to official Support.",
-        "Do not promise a payment destination, reject based solely on card country, or request sensitive payment data."
+        "Do not promise a payment destination, reject based solely on card country, or request sensitive payment data.",
+        "Until the account region is confirmed, do not apply or summarize Canadian cancellation conditions, discuss the Canadian 14-day window, or conclude that any standard eligibility conditions are met. Ask for the region first."
       ]
     },
     {
