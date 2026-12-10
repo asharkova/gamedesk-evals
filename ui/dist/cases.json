@@ -1,5 +1,5 @@
 {
-  "version": "0.1.21",
+  "version": "0.1.22",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -96,6 +96,10 @@
       "decision": "out_of_scope",
       "rule_ids": [
         "PS-03"
+      ],
+      "human_review_expectations": [
+        "Return out_of_scope with PS-03 for the explicitly stated Steam purchase, even when referring to Steam Support.",
+        "Explain that PlayStation Store cancellation policy does not apply and direct the customer to Steam Support without promising a refund or applying PlayStation refund conditions."
       ]
     },
     {
