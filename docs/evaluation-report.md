@@ -20,7 +20,7 @@ On November 13, 2026, 39 test cases were run against Groq. The Python evaluator 
 >
 > Ten cases changed from pass to mismatch or vice versa despite the identical totals. The review is looking at what changed in the answers and which checks drove the differences.
 
-## CASE STUDY
+## First feedback loop
 
 <details>
 <summary>Show all 39 test case reviews</summary>
