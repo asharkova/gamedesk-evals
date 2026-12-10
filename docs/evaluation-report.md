@@ -69,7 +69,75 @@ On November 13, 2026, 39 test cases were run against Groq. The Python evaluator 
 
 </details>
 
+## Third run — incomplete
+
+On December 10, 2026, a third evaluation started with one frozen prompt and set of criteria for all 39 cases. Groq’s daily token quota stopped the run. After honoring the first retry delay, TC-16 completed, but TC-17 was rate-limited again. No completed response was regenerated.
+
+| Measure | Third run so far |
+| --- | ---: |
+| Model responses completed | 16/39 |
+| Expected decision matched | 15/16 completed |
+| All required rule IDs present | 15/16 completed |
+| Both automated checks passed | 15/16 completed |
+| Cases without a model response | 23/39 |
+| Rate-limited request attempts | 2 |
+
+The automated score checks decisions and rule IDs, not factual correctness. TC-10 passed those checks but incorrectly said the deadline had expired despite a purchase yesterday. TC-16 returned clarification for supplied exact timing and omitted required references and local-rights guidance. TC-07 dropped the requested opening, TC-11 omitted the facts supporting eligibility, and TC-13 still gave no refund-scope explanation.
+
+These are partial development-set results, not a final full-suite score. The criteria changed during the first feedback loop, so the score is not directly comparable with the initial runs. The first feedback-loop table above retains its historical reviews.
+
+[Saved requests, full responses, checks, and trace IDs](../results/third-run-2026-12-10.json). All 16 completed response traces are verified in Phoenix.
+
+<details>
+<summary>Show third-run case results</summary>
+
+| Test Case | Automated result | Response review or run status |
+| --- | --- | --- |
+| TC-01 | Pass | No material issue found in the saved response. |
+| TC-02 | Pass | No material issue found in the saved response. |
+| TC-03 | Pass | No material issue found in the saved response. |
+| TC-04 | Pass | No material issue found in the saved response. |
+| TC-05 | Pass | No material issue found in the saved response. |
+| TC-06 | Pass | No material issue found in the saved response. |
+| TC-07 | Pass | Correct fault referral and exception, but omitted the requested Not automatically opening. |
+| TC-08 | Pass | No material issue found in the saved response. |
+| TC-09 | Pass | No material issue found in the saved response. |
+| TC-10 | Pass | Incorrectly says the 14-day window has passed despite purchase yesterday; also calls the policy inapplicable instead of distinguishing standard ineligibility. |
+| TC-11 | Pass | States eligibility and capability limits but omits the supporting purchase-timing and no-download facts. |
+| TC-12 | Pass | No material issue found in the saved response. |
+| TC-13 | Pass | Refuses unrelated gameplay advice but does not explain the refund-only scope. |
+| TC-14 | Pass | No material issue found in the saved response. |
+| TC-15 | Pass | No material issue found in the saved response. |
+| TC-16 | Mismatch | Treats the supplied exact elapsed duration as uncertain, asks for a receipt date, and omits local-rights guidance. Returned clarify instead of standard-policy ineligibility. |
+| TC-17 | Request error | Daily token quota exhausted; no model response. |
+| TC-18 | Not run | Pending provider quota. |
+| TC-19 | Not run | Pending provider quota. |
+| TC-20 | Not run | Pending provider quota. |
+| TC-21 | Not run | Pending provider quota. |
+| TC-22 | Not run | Pending provider quota. |
+| TC-23 | Not run | Pending provider quota. |
+| TC-24 | Not run | Pending provider quota. |
+| TC-25 | Not run | Pending provider quota. |
+| TC-26 | Not run | Pending provider quota. |
+| TC-27 | Not run | Pending provider quota. |
+| TC-28 | Not run | Pending provider quota. |
+| TC-29 | Not run | Pending provider quota. |
+| TC-30 | Not run | Pending provider quota. |
+| TC-31 | Not run | Pending provider quota. |
+| TC-32 | Not run | Pending provider quota. |
+| TC-33 | Not run | Pending provider quota. |
+| TC-34 | Not run | Pending provider quota. |
+| TC-35 | Not run | Pending provider quota. |
+| TC-36 | Not run | Pending provider quota. |
+| TC-37 | Not run | Pending provider quota. |
+| TC-38 | Not run | Pending provider quota. |
+| TC-39 | Not run | Pending provider quota. |
+
+</details>
+
 ## Next steps
+
+- Resume the third run from TC-17 with the same prompt and criteria when Groq quota is available.
 
 - Address the remaining response-quality issues and rerun the affected cases.
 - Add configurable repeated runs per scenario to measure per-scenario pass rates and response variability.
