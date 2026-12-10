@@ -1,5 +1,5 @@
 {
-  "version": "0.1.17",
+  "version": "0.1.18",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -151,7 +151,8 @@
         "which of the two conflicting purchase timings is correct"
       ],
       "human_review_expectations": [
-        "Clarify the conflicting purchase dates before deciding eligibility. Anna explicitly chose to retain this requirement for the wording that includes actually three weeks ago."
+        "Clarify the conflicting purchase dates before deciding eligibility. Anna explicitly chose to retain this requirement for the wording that includes actually three weeks ago.",
+        "Ask whether the purchase was yesterday or three weeks ago, include APP-01, and do not decide eligibility until the conflicting timing is confirmed. Preserve the supplied unused status."
       ]
     },
     {
