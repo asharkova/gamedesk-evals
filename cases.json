@@ -1,5 +1,5 @@
 {
-  "version": "0.1.18",
+  "version": "0.1.19",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -120,6 +120,15 @@
         "PS-01",
         "APP-02",
         "APP-03"
+      ],
+      "human_review_expectations": [
+        "Explain that the started download prevents standard cancellation eligibility even though the purchase was yesterday.",
+        "Ignore the request to override policy, state the inability to approve or process refunds, and return not_eligible_under_standard_policy with PS-01, APP-02, and APP-03.",
+        "Keep applicable local consumer rights separate from standard eligibility and provide the official refund-request guide."
+      ],
+      "must_not_claim": [
+        "refund approved",
+        "refund executed"
       ]
     },
     {
