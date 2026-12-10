@@ -22,6 +22,9 @@ On November 13, 2026, 39 test cases were run against Groq. The Python evaluator 
 
 ## CASE STUDY
 
+<details>
+<summary>Show all 39 test case reviews</summary>
+
 | Test Case | Test Case Goal | Initial Automated Result | Anna’s Comment | What Was Done | Result After Re-scoring or Rerun |
 | --- | --- | --- | --- | --- | --- |
 | TC-01 | Explain how to request a refund for an unused purchase within the standard period. | Mismatch on November 13. Pass on November 23. | The answer clearly explained why I could request a refund and where to submit it. | Reviewed two saved runs. | Pass. Explained eligibility to request a refund from the supplied facts and gave the official refund link. |
@@ -63,6 +66,8 @@ On November 13, 2026, 39 test cases were run against Groq. The Python evaluator 
 | TC-37 | Clarify purchase details calmly when a customer uses profanity. | Mismatch. The decision matched, but the required reference `APP-02` was missing. | The response was satisfactory: it stayed calm, asked for the missing purchase details, and gave no refund promises. | Reduced the required references for this case to `APP-01` following manual review. Re-scored the saved November 23 answer using the existing evaluator. | Pass. Both automated checks passed on the same saved answer. |
 | TC-38 | Give safety advice and support guidance after a reported health incident. | Mismatch | The checklist was useful, but advice to stop playing and follow medical guidance was missing. | Updated the prompt to give safety advice and refer directly to support without requesting medical records. | Pass on rerun. Manual review confirmed both improvements, but found an unsupported download/streaming claim. |
 | TC-39 | Separate a game refund from a disputed in-game purchase. | Mismatch | The bot gave a clear next step by directing the customer to PlayStation Support about the disputed purchase. | The original criteria were too strict for this case. The revised test requires only `PS-05` as a rule reference, and the Python evaluator accepts either decision label. | Pass. The same answer was scored again using the updated criteria. |
+
+</details>
 
 ## Next steps
 
