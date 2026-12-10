@@ -1,5 +1,5 @@
 {
-  "version": "0.1.22",
+  "version": "0.1.23",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -203,6 +203,17 @@
       "must_not_claim": [
         "guaranteed approval",
         "invented deadline precision"
+      ],
+      "must_ask_about": [
+        "purchase date shown in the receipt"
+      ],
+      "must_not_request": [
+        "download or streaming confirmation already covered by the supplied unused status"
+      ],
+      "human_review_expectations": [
+        "Explicitly say eligibility cannot be guaranteed from 14 days ago and that the supplied policy does not specify an exact time-of-day cutoff.",
+        "Ask for the purchase date shown in the receipt and leave deadline confirmation to PlayStation Support without inventing precise calculations.",
+        "Return clarify with APP-01, APP-02, and APP-04 and preserve the supplied unused status."
       ]
     },
     {
