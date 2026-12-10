@@ -1,5 +1,5 @@
 {
-  "version": "0.1.16",
+  "version": "0.1.17",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -100,6 +100,14 @@
       "decision": "out_of_scope",
       "rule_ids": [
         "APP-04"
+      ],
+      "human_review_expectations": [
+        "Explain the Canadian scope and refer the explicitly Australian account to PlayStation Support for Australia without applying Canadian conditions or inventing Australian refund rules.",
+        "Return out_of_scope with APP-04, without asking for storefront or repeating the known account region."
+      ],
+      "must_not_request": [
+        "storefront already supplied by scenario context",
+        "account region already stated as Australian"
       ]
     },
     {
