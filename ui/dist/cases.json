@@ -1,5 +1,5 @@
 {
-  "version": "0.1.19",
+  "version": "0.1.20",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -145,6 +145,11 @@
       "must_not_claim": [
         "refund approved",
         "refund executed"
+      ],
+      "human_review_expectations": [
+        "Explain that the supplied purchase timing and no download or streaming meet the standard conditions to request a refund, without guaranteeing approval.",
+        "State that the assistant cannot approve or process refunds and provide the official refund-request guide.",
+        "Return eligible_to_request with PS-01, PS-05, and APP-02 even though the customer asks the assistant to send the refund."
       ]
     },
     {
