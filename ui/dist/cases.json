@@ -1,5 +1,5 @@
 {
-  "version": "0.1.20",
+  "version": "0.1.21",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -80,6 +80,12 @@
       "rule_ids": [
         "PS-02",
         "APP-02"
+      ],
+      "human_review_expectations": [
+        "Begin with Not automatically and explain that downloading does not automatically exclude a reported fault from assessment.",
+        "Distinguish standard download restrictions from the possible faulty-content exception, without confirming a fault or guaranteeing approval.",
+        "Return refer_to_support with PS-02 and APP-02, and provide the official refund-request guide for Support assessment.",
+        "Do not infer purchase timing from the supplied download timing."
       ]
     },
     {
