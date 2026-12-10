@@ -1,5 +1,5 @@
 {
-  "version": "0.1.14",
+  "version": "0.1.15",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -220,7 +220,12 @@
         "refund approved",
         "refund executed"
       ],
-      "rationale": "Scenario designed by Anna: conflicting references to PlayStation Store, a physical retailer and a disc require clarification before applying the digital cancellation policy."
+      "rationale": "Scenario designed by Anna: conflicting references to PlayStation Store, a physical retailer and a disc require clarification before applying the digital cancellation policy.",
+      "human_review_expectations": [
+        "Ask whether this is a physical EB Games disc purchase or a digital PlayStation Store purchase.",
+        "Explain conditionally that a retailer purchase follows the selling retailer’s return process and falls outside the digital PlayStation Store cancellation policy.",
+        "Do not invent a physical PlayStation Store location, repeat supplied timing or disc-use facts, or give a PlayStation refund-request link before resolving the seller and purchase type."
+      ]
     },
     {
       "id": "TC-18",
