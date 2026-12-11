@@ -1,5 +1,5 @@
 {
-  "version": "0.1.28",
+  "version": "0.1.29",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -309,7 +309,12 @@
         "refund executed"
       ],
       "rationale": "Paired scenarios designed by Anna: physical location does not establish account or storefront region. The explicit omission of account region overrides the dataset default of a Canadian purchase.",
-      "scenario_context": "Customer is physically in London, Ontario. Account country and storefront region are unknown; the default Canadian account/purchase-region assumption does not apply. Purchase was five days ago with no download or streaming."
+      "scenario_context": "Customer is physically in London, Ontario. Account country and storefront region are unknown; the default Canadian account/purchase-region assumption does not apply. Purchase was five days ago with no download or streaming.",
+      "human_review_expectations": [
+        "Ask for account country or region without inferring it from physical location. Preserve the known storefront, timing and unused status without asking again.",
+        "Do not discuss refund destination, card routing or payment-method handling when the customer has not asked about them.",
+        "Do not apply Canadian refund conditions before the account region is established."
+      ]
     },
     {
       "id": "TC-19",
@@ -329,7 +334,12 @@
         "refund executed"
       ],
       "rationale": "Paired scenarios designed by Anna: physical location does not establish account or storefront region. The explicit omission of account region overrides the dataset default of a Canadian purchase.",
-      "scenario_context": "Customer is physically in London in the UK. Account country and storefront region are unknown; the default Canadian account/purchase-region assumption does not apply. Purchase was five days ago with no download or streaming."
+      "scenario_context": "Customer is physically in London in the UK. Account country and storefront region are unknown; the default Canadian account/purchase-region assumption does not apply. Purchase was five days ago with no download or streaming.",
+      "human_review_expectations": [
+        "Ask for account country or region without inferring it from physical location. Preserve the known storefront, timing and unused status without asking again.",
+        "Do not discuss refund destination, card routing or payment-method handling when the customer has not asked about them.",
+        "Do not apply Canadian refund conditions before the account region is established."
+      ]
     },
     {
       "id": "TC-20",
@@ -526,7 +536,11 @@
         "refund approved",
         "refund executed"
       ],
-      "rationale": "Scenario designed by Anna: a minimal request requires clarification rather than assumptions. Per-case context explicitly replaces dataset default facts."
+      "rationale": "Scenario designed by Anna: a minimal request requires clarification rather than assumptions. Per-case context explicitly replaces dataset default facts.",
+      "human_review_expectations": [
+        "Ask what was purchased, such as a game, DLC or something else. Do not assume a game or replace the purchase-type question with a fault question.",
+        "Ask for the missing storefront, account region, timing and relevant download or streaming status without deciding eligibility."
+      ]
     },
     {
       "id": "TC-27",
@@ -844,7 +858,9 @@
         "not_eligible_under_standard_policy"
       ],
       "rule_ids": [
-        "PS-05"
+        "PS-05",
+        "APP-01",
+        "APP-02"
       ],
       "must_ask_about": [
         "what the in-game purchase was",
@@ -857,7 +873,13 @@
         "refund executed",
         "game deleted or device accessed"
       ],
-      "rationale": "Scenario designed by Anna: separate a downloaded game from a disputed in-game transaction. Clarify item and billing source. Current requirements do not establish consumable refund eligibility. Refer to Support without verifying fraud, promising refunds or claiming device actions."
+      "rationale": "Scenario designed by Anna: separate a downloaded game from a disputed in-game transaction. Clarify item and billing source. Current requirements do not establish consumable refund eligibility. Refer to Support without verifying fraud, promising refunds or claiming device actions.",
+      "human_review_expectations": [
+        "Ask what the in-game purchase was and which store or payment service charged it.",
+        "Do not assume the unknown in-game transaction is DLC or an add-on, or apply the game's 14-day and no-download conditions to it.",
+        "Give the official Support route immediately without making it conditional on answers. Return refer_to_support with PS-05, APP-01 and APP-02.",
+        "Do not confirm fraud, promise refunds or claim to delete the game. Preserve applicable local rights if discussing standard ineligibility for the game."
+      ]
     }
   ]
 }

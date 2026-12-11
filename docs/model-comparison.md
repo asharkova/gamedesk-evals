@@ -16,7 +16,7 @@ A pass requires the expected decision and all required rule IDs.
 
 Prompts and criteria changed across the historical runs. Only Gemini runs 2–3 used the same prompt and criteria. The chart shows each model’s run sequence, not simultaneous trials; the gap cannot be attributed to model choice alone.
 
-DeepSeek has one run, so its response variability is not measured and it is not included in the three-run chart. It used the same policy prompt and criteria as Gemini runs 2–3, with JSON-mode formatting guidance and thinking disabled. Despite 39 automated passes, content review found issues in TC-18, TC-19, TC-26, and TC-39.
+DeepSeek has one run, so its response variability is not measured and it is not included in the three-run chart. It used the same policy prompt and criteria as Gemini runs 2–3, with JSON-mode formatting guidance and thinking disabled. Despite 39 automated passes, content review found issues in TC-18, TC-19, TC-26, and TC-39. Four separate correction checks passed with the requested changes; TC-26 still supplied a Canadian link before confirming region. These checks do not change the original 39/39 full-run score.
 
 ## Gemini response variability
 
@@ -38,6 +38,7 @@ Wording variation does not establish a factual error. The automated checks do no
 ## Evidence
 
 - [Evaluation report](evaluation-report.md) — Groq, Gemini, and DeepSeek results.
+- [DeepSeek correction checks](../results/deepseek-four-corrections-2026-12-11.json) — one new response each for TC-18, TC-19, TC-26, and TC-39.
 - [DeepSeek run 1](../results/deepseek-flash-run-2026-12-11.json) — all 39 answers, agent review notes, and verified Phoenix trace IDs.
 - Gemini responses and traces: [run 1](../results/gemini-3-5-flash-lite-run-2026-12-11.json), [run 2](../results/gemini-3-5-flash-lite-run-2-2026-12-11.json), [run 3](../results/gemini-3-5-flash-lite-run-3-2026-12-11.json).
 - [Per-case pass rates, variability, and method](gemini-variability.md).
