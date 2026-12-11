@@ -1,5 +1,5 @@
 {
-  "version": "0.1.27",
+  "version": "0.1.28",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -56,6 +56,14 @@
       ],
       "must_ask_about": [
         "download or streaming status"
+      ],
+      "human_review_expectations": [
+        "Ask neutrally whether downloading or streaming has started. Unknown status is not unused status.",
+        "Preserve the known purchase timing and Canadian PlayStation Store context; do not conclude eligibility before the missing status is confirmed."
+      ],
+      "must_not_claim": [
+        "no download or streaming has started without confirmation",
+        "standard eligibility established before download or streaming status is known"
       ]
     },
     {
