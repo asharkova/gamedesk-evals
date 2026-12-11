@@ -1,0 +1,99 @@
+{
+  "id": "gamedesk-model-pass-preview",
+  "title": "Pass rates across three runs",
+  "description": "Both automated checks passed · 39 planned test cases per run",
+  "summary": "GPT-OSS 20B via Groq passed 12, 12 and 32 of 39 cases. Gemini 3.5 Flash-Lite passed 38, 39 and 38 of 39. Historical runs include prompt and criteria changes; only Gemini runs 2 and 3 use the same prompt and criteria. Run numbers identify each model's own sequence, not simultaneous trials.",
+  "height": 360,
+  "spec": {
+    "type": "line",
+    "x": "Run",
+    "y": "Pass rate",
+    "series": "Model",
+    "xLabel": "Run number within each model",
+    "yLabel": "Pass rate",
+    "startAtZero": true,
+    "yDomain": [
+      0,
+      1
+    ],
+    "showValues": true,
+    "showLegend": true,
+    "valueFormat": {
+      "style": "percent",
+      "minimumFractionDigits": 1,
+      "maximumFractionDigits": 1
+    },
+    "tooltipFields": [
+      {
+        "field": "Passed cases",
+        "label": "Passed cases"
+      },
+      {
+        "field": "Planned cases",
+        "label": "Planned cases"
+      },
+      {
+        "field": "Prompt context",
+        "label": "Prompt context"
+      }
+    ]
+  },
+  "columns": [
+    "Run",
+    "Model",
+    "Pass rate",
+    "Passed cases",
+    "Planned cases",
+    "Prompt context"
+  ],
+  "rows": [
+    [
+      "Run 1",
+      "GPT-OSS 20B · Groq",
+      0.3076923076923077,
+      12,
+      39,
+      "Initial historical run"
+    ],
+    [
+      "Run 2",
+      "GPT-OSS 20B · Groq",
+      0.3076923076923077,
+      12,
+      39,
+      "Second historical run"
+    ],
+    [
+      "Run 3",
+      "GPT-OSS 20B · Groq",
+      0.8205128205128205,
+      32,
+      39,
+      "After prompt and criteria changes"
+    ],
+    [
+      "Run 1",
+      "Gemini 3.5 Flash-Lite",
+      0.9743589743589743,
+      38,
+      39,
+      "Before TC-05 clarification fix"
+    ],
+    [
+      "Run 2",
+      "Gemini 3.5 Flash-Lite",
+      1,
+      39,
+      39,
+      "After TC-05 fix; same prompt as Gemini run 3"
+    ],
+    [
+      "Run 3",
+      "Gemini 3.5 Flash-Lite",
+      0.9743589743589743,
+      38,
+      39,
+      "Same prompt as Gemini run 2; TC-03 mismatched"
+    ]
+  ]
+}

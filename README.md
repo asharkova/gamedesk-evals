@@ -19,7 +19,7 @@ This is an independent learning project, not official PlayStation support. It ca
 
 ## Evaluation report
 
-Read the [Evaluation Report](docs/evaluation-report.md) for the baseline results and a case study on reviewing an automated mismatch.
+Read the [Evaluation Report](docs/evaluation-report.md) for the baseline results and a case study on reviewing an automated mismatch. See the [Model Comparison](docs/model-comparison.md) for the pass-rate chart and Gemini response variability.
 
 ## Compare Groq and Gemini
 
