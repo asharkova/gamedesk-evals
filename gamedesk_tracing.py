@@ -57,17 +57,17 @@ class ModelTrace:
 
 
 @contextmanager
-def trace_model_call(payload, prompt_version, requirements_version):
+def trace_model_call(payload, prompt_version, requirements_version, provider="Groq"):
     if _tracer is None:
         yield ModelTrace()
         return
     from opentelemetry.trace import Status, StatusCode
 
     attributes = {
-        "openinference.span.kind": "LLM", "llm.provider": "groq",
+        "openinference.span.kind": "LLM", "llm.provider": provider.lower(),
         "llm.model_name": payload["model"], "input.value": payload["messages"][-1]["content"],
         "input.mime_type": "application/json",
-        "llm.invocation_parameters": json.dumps({"max_completion_tokens": payload["max_completion_tokens"]}),
+        "llm.invocation_parameters": json.dumps({key: payload[key] for key in ("max_completion_tokens", "max_tokens") if key in payload}),
         "metadata": json.dumps({"prompt_version": prompt_version, "requirements_version": requirements_version}),
     }
     for index, message in enumerate(payload["messages"]):

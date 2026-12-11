@@ -1,6 +1,6 @@
 # GameDesk interface
 
-A responsive interface for reviewing the project's initial scenarios and asking a hosted Groq model questions through the local Python backend. Draft references and live outputs are labelled separately. Phoenix, DeepEval, and measured quality evaluation results are not available yet.
+A responsive interface for reviewing the project's initial scenarios and asking a hosted Groq or Gemini model questions through the local Python backend. Draft references and live outputs are labelled separately. Phoenix, DeepEval, and measured quality evaluation results are not available yet.
 
 ## Run locally
 
@@ -49,3 +49,7 @@ Keep one nonblank reference answer for every development case. The UI loads this
 
 Run UI checks from the repository root with `node --test tests/test_ui.mjs` using Node 22 or newer.
 These cover requests, message provenance, exports, reset, and pending/error handling with a minimal DOM fixture. They do not verify browser layout or live model responses.
+
+### Gemini
+
+Use `python3 server.py --provider gemini --setup-key` to save a Gemini key with hidden input while preserving Groq configuration, then `python3 server.py --provider gemini` to start the interface. Use `--provider groq` to return to Groq. The selected provider is shown in live-mode labels. See the root README for model selection and evaluation comparisons.

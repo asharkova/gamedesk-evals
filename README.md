@@ -20,3 +20,28 @@ This is an independent learning project, not official PlayStation support. It ca
 ## Evaluation report
 
 Read the [Evaluation Report](docs/evaluation-report.md) for the baseline results and a case study on reviewing an automated mismatch.
+
+## Compare Groq and Gemini
+
+Both providers use the same system prompt, scenario context, answer schema, and evaluation checks. Provider and model names are stored in results and Phoenix traces. There is no automatic provider fallback.
+
+Groq remains the default. Add a Gemini key locally with hidden input; this preserves the existing Groq key:
+
+```sh
+python3 server.py --provider gemini --setup-key
+```
+
+Get the key from [Google AI Studio](https://aistudio.google.com/apikey). Do not paste keys into chat or commit `.env`.
+
+Run the same evaluation with either provider and save separate results:
+
+```sh
+python3 evaluate.py --provider groq --output results/private/groq-comparison.json
+python3 evaluate.py --provider gemini --output results/private/gemini-comparison.json
+```
+
+Start the interface with `python3 server.py --provider gemini` or `--provider groq`. The interface displays the selected provider. Each server instance uses one provider; restart it to switch. `GAMEDESK_PROVIDER` can set the local default. Gemini defaults to `gemini-4-hydrogen`; override it with `GEMINI_MODEL` or `--model` using a model available to your account. Groq uses `GROQ_MODEL` as before. Provider quotas and access depend on the configured account.
+
+For a model comparison, freeze the prompt and criteria, use identical cases, and retain both raw result files. Current rules and prompt differ from the historical third run, so a new Gemini score alone is not a controlled comparison with that run. Live Gemini results require a configured key and are not implied by passing local tests.
+
+Integration references: [Gemini OpenAI compatibility and structured output](https://aistudio.google.com/docs/openai), [Gemini model catalogue](https://aistudio.google.com/docs/models).

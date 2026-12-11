@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import time
 
-from gamedesk_model import ChatError, ROOT, generate_answer, load_configuration
+from gamedesk_model import ChatError, ROOT, generate_answer, load_configuration, provider_name, PROVIDERS
 from gamedesk_tracing import flush_traces, initialize_tracing
 
 
@@ -64,7 +64,7 @@ def run_evaluation(dataset, requirements, configuration, limit=None, interval=20
     counts = {status: sum(record["status"] == status for record in records) for status in ("pass", "mismatch", "error", "not_run")}
     return {
         "created_at": datetime.now(timezone.utc).isoformat(),
-        "model": configuration["model"], "provider": "Groq",
+        "model": configuration["model"], "provider": provider_name(configuration),
         "dataset_version": dataset["version"], "requirements_version": requirements["version"],
         "expectations_status": "Mixed AI and project-owner scenarios; response review required",
         "criteria": "Exact decision and minimum required policy references; not a factual-correctness or hallucination score.",
@@ -81,14 +81,16 @@ def main():
     parser.add_argument("--limit", type=int, help="Run the first N development cases.")
     parser.add_argument("--interval", type=float, default=20, help="Seconds between calls; default 20 to reduce free-tier rate limits.")
     parser.add_argument("--output", type=Path, help="JSON report path; defaults to ignored results/private/.")
+    parser.add_argument("--provider", choices=PROVIDERS, help="Provider to evaluate; defaults to GAMEDESK_PROVIDER or groq.")
+    parser.add_argument("--model", help="Model identifier for the selected provider.")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
     if args.interval < 0:
         parser.error("--interval cannot be negative")
-    configuration = load_configuration()
+    configuration = load_configuration(args.provider, args.model)
     if not configuration["key"]:
-        parser.error("Set up your key first: python3 server.py --setup-key")
+        parser.error(f"Set up your key first: python3 server.py --provider {configuration['provider']} --setup-key")
     initialize_tracing()
     dataset = json.loads((ROOT / "cases.json").read_text())
     requirements = json.loads((ROOT / "requirements.json").read_text())

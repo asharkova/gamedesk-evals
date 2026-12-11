@@ -4,7 +4,7 @@ import json
 import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
-from gamedesk_model import ChatError, DEFAULT_MODEL, MODELS, ROOT, generate_answer, load_configuration
+from gamedesk_model import ChatError, DEFAULT_MODEL, MODELS, ROOT, generate_answer, load_configuration, provider_name, supported_model, save_api_key, PROVIDERS
 from gamedesk_tracing import flush_traces, initialize_tracing
 
 
@@ -35,8 +35,8 @@ def make_handler(configuration, requirements):
                 self.send_json(403, {"error": "Localhost access only."})
             elif self.path == "/api/status":
                 self.send_json(200, {
-                    "configured": bool(configuration["key"]) and configuration["model"] in MODELS,
-                    "model": configuration["model"], "provider": "Groq",
+                    "configured": bool(configuration["key"]) and supported_model(configuration),
+                    "model": configuration["model"], "provider": provider_name(configuration),
                     "connection_verified": False,
                 })
             else:
@@ -77,22 +77,22 @@ def make_handler(configuration, requirements):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run GameDesk locally with a hosted Groq model.")
+    parser = argparse.ArgumentParser(description="Run GameDesk locally with Groq or Gemini.")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--setup-key", action="store_true")
+    parser.add_argument("--provider", choices=PROVIDERS, help="Select groq or gemini.")
+    parser.add_argument("--model", help="Model identifier for the selected provider.")
     args = parser.parse_args()
     if args.setup_key:
-        key = getpass.getpass("Paste your Groq Free-plan key (input hidden): ").strip()
-        if not key or any(character.isspace() for character in key):
-            parser.error("The key must be non-empty and contain no whitespace.")
-        path = ROOT / ".env"
-        descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        os.fchmod(descriptor, 0o600)
-        with os.fdopen(descriptor, "w") as handle:
-            handle.write(f"GROQ_API_KEY={key}\nGROQ_MODEL={DEFAULT_MODEL}\n")
-        print("Key saved locally in ignored .env. Run: python3 server.py")
+        configuration = load_configuration(args.provider, args.model)
+        key = getpass.getpass(f"Paste your {provider_name(configuration)} API key (input hidden): ").strip()
+        try:
+            save_api_key(configuration["provider"], key)
+        except ValueError as error:
+            parser.error(str(error))
+        print(f"Key saved locally in ignored .env. Run: python3 server.py --provider {configuration['provider']}")
         return
-    configuration = load_configuration()
+    configuration = load_configuration(args.provider, args.model)
     if initialize_tracing():
         print("Phoenix tracing enabled: project gamedesk at http://127.0.0.1:6006")
     requirements = json.loads((ROOT / "requirements.json").read_text())
@@ -100,7 +100,7 @@ def main():
         (ROOT / "ui" / "dist" / filename).write_bytes((ROOT / filename).read_bytes())
     server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(configuration, requirements))
     print(f"GameDesk: http://127.0.0.1:{server.server_port}")
-    print("Groq key configured; not yet verified." if configuration["key"] else "Reference mode available. Set up a key to enable live AI.")
+    print(f"{provider_name(configuration)} key configured; not yet verified." if configuration["key"] else "Reference mode available. Set up a key to enable live AI.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

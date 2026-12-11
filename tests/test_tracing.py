@@ -47,6 +47,19 @@ class TracingTests(unittest.TestCase):
         self.assertNotIn(self.configuration["key"], span.to_json())
         self.assertNotIn("Authorization", span.to_json())
 
+    @patch("gamedesk_gemini.urlopen")
+    def test_gemini_span_records_actual_provider_and_token_parameter(self, mocked):
+        answer = {"decision": "clarify", "answer": "When did you buy it?", "rule_ids": ["APP-01"]}
+        mocked.return_value = io.BytesIO(json.dumps({"choices": [{"message": {"content": json.dumps(answer)}, "finish_reason": "stop"}]}).encode())
+        configuration = {**self.configuration, "provider": "gemini", "model": "gemini-4-hydrogen"}
+        result = gamedesk_model.generate_answer("Test question", "Synthetic context", configuration, self.requirements)
+        span = self.exporter.get_finished_spans()[0]
+        self.assertEqual(span.attributes["llm.provider"], "gemini")
+        self.assertEqual(span.attributes["llm.model_name"], configuration["model"])
+        self.assertEqual(json.loads(span.attributes["llm.invocation_parameters"]), {"max_tokens": 1800})
+        self.assertEqual(result["trace_id"], f"{span.context.trace_id:032x}")
+        self.assertNotIn(configuration["key"], span.to_json())
+
     @patch("gamedesk_model.request_completion")
     def test_error_records_status_without_raw_exception_or_secret(self, mocked):
         mocked.side_effect = gamedesk_model.ChatError("test-secret-do-not-record", 429)

@@ -1,3 +1,4 @@
+let activeProvider = "Groq";
 import { getBackendStatus, requestAnswer } from './chat-api.js';
 import { createLiveExchange, createReferenceExchange, createSessionExport } from './chat-session.js';
 
@@ -148,10 +149,10 @@ function setMode() {
     document.createTextNode(live ? 'Live AI' : 'Examples'),
   );
   select('#mode-notice').textContent = live
-    ? 'Sent to Groq · each question is independent. Don’t share personal details.'
+    ? `Sent to ${activeProvider} · each question is independent. Don’t share personal details.`
     : 'Draft examples · not live AI.';
   elements.send.textContent = live ? 'Send ↑' : 'Show answer ↑';
-  select('#composer-hint').textContent = live ? 'Groq · not evaluated' : 'Draft answer';
+  select('#composer-hint').textContent = live ? `${activeProvider} · not evaluated` : 'Draft answer';
   elements.question.placeholder = live ? 'Ask about your purchase…' : 'Choose an example…';
   elements.error.hidden = true;
 }
@@ -159,10 +160,11 @@ function setMode() {
 async function detectBackend() {
   try {
     const status = await getBackendStatus();
+    activeProvider = status.provider || 'Groq';
     if (status.configured) {
       const option = select('#answer-mode option[value="live"]');
       option.disabled = false;
-      option.textContent = 'Live AI · Groq';
+      option.textContent = `Live AI · ${activeProvider}`;
       elements.answerMode.value = 'live';
       elements.connectionStatus.textContent = 'Key set · not yet verified';
       setMode();
@@ -245,14 +247,14 @@ async function submitLiveQuestion(question) {
   const testCase = selectedCase?.question === question ? selectedCase : null;
   const scenarioContext = testCase ? (testCase.scenario_context ?? dataset.base_facts) : '';
   setRequestPending(true);
-  elements.connectionStatus.textContent = 'Waiting for Groq…';
+  elements.connectionStatus.textContent = `Waiting for ${activeProvider}…`;
   elements.error.hidden = true;
   try {
     const result = await requestAnswer(question, scenarioContext);
     const exchange = createLiveExchange(question, result, testCase, scenarioContext);
     appendExchange(exchange, testCase);
     showGeneratedDetails(result, testCase);
-    elements.connectionStatus.textContent = 'Connected to Groq';
+    elements.connectionStatus.textContent = `Connected to ${activeProvider}`;
   } catch (error) {
     const message = error.name === 'TimeoutError'
       ? 'The request timed out. Please try again.'

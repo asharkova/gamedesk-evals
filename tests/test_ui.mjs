@@ -160,7 +160,7 @@ async function loadController(answerProvider, options = {}) {
       }
       return { ok: true, json: async () => url.includes('requirements') ? requirements : dataset };
     },
-    getBackendStatus: async () => ({ configured: false }),
+    getBackendStatus: async () => (options.backendStatus || { configured: false }),
     requestAnswer: answerProvider,
     createLiveExchange,
     createReferenceExchange,
@@ -302,4 +302,16 @@ test('pending requests block duplicate submits and retain the selected scenario'
   assert.equal(exported.messages[1].case_id, 'TC-01');
   assert.equal(exported.messages[1].scenario_context, page.dataset.base_facts);
   assert.equal(page.select('#send-button').disabled, false);
+});
+
+
+test('Gemini backend labels live output with the selected provider', async () => {
+  const page = await loadController(async () => ({ ...result, provider: 'Gemini', model: 'gemini-test' }), {
+    backendStatus: { configured: true, provider: 'Gemini', model: 'gemini-test' },
+  });
+  assert.equal(page.select('#answer-mode option[value="live"]').textContent, 'Live AI · Gemini');
+  assert.match(page.select('#mode-notice').textContent, /Sent to Gemini/);
+  page.select('#question').value = 'Refund?';
+  await page.select('#question-form').dispatch('submit');
+  assert.equal(page.select('#connection-status').textContent, 'Connected to Gemini');
 });
