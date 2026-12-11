@@ -14,9 +14,9 @@ A pass requires the expected decision and all required rule IDs.
 | Gemini 3.5 Flash-Lite | 38/39 (97.4%) | 39/39 (100%) | 38/39 (97.4%) |
 | DeepSeek Flash | 39/39 (100%) | 39/39 (100%) | 39/39 (100%) |
 
-Prompts and criteria changed across historical runs. Gemini runs 2–3 share one prompt and criteria; DeepSeek runs 2–3 share the current prompt and criteria. These pairs use different prompts, so the chart is a record of run sequences, not a controlled model comparison.
+Prompts and criteria changed across historical runs. Gemini runs 2–3 share one prompt and criteria; DeepSeek runs 2–3 share another frozen prompt and criteria. These pairs use different prompts, so the chart is a record of run sequences, not a controlled model comparison.
 
-DeepSeek run 1 predates the four-case and TC-26 link fixes. Runs 2–3 used the current prompt with thinking disabled and JSON-mode output. All 78 new response traces and their scores are verified in Phoenix. Run 3 resumed after one connection reset; the failed attempt was retained and completed answers were not regenerated.
+DeepSeek run 1 predates the four-case and TC-26 link fixes. Runs 2–3 used the same prompt with thinking disabled and JSON-mode output. All 78 new response traces and their scores are verified in Phoenix. Run 3 resumed after one connection reset; the failed attempt was retained and completed answers were not regenerated.
 
 ## DeepSeek response variability
 
@@ -32,7 +32,7 @@ Measured across runs 2–3:
 | Mean wording similarity | 57.2% |
 | Failed request attempts | 1/79 |
 
-TC-18/19 omitted unasked payment guidance, TC-26 asked purchase type without a regional link, and TC-39 asked both transaction questions in both runs. Content review still found an early Canadian link in TC-34 in both runs, plus other wording and factual-detail issues recorded with the answers. Automated passes do not establish factual correctness.
+TC-18/19 omitted unasked payment guidance, TC-26 asked purchase type without a regional link, and TC-39 asked both transaction questions in both runs. Content review still found an early Canadian link in TC-34 in both runs, plus other wording and factual-detail issues recorded with the answers. Automated passes do not establish factual correctness. A later TC-27 check removed the redundant storefront and purchase-type question; the full-run scores are unchanged.
 
 Wording similarity measures text overlap, not answer quality. Two repeats per case are a small sample. [Per-case rates, variation, and method](../results/deepseek-pass-rates-variability-2026-12-11.json).
 
@@ -56,6 +56,7 @@ Wording variation does not establish a factual error. The automated checks do no
 ## Evidence
 
 - [Evaluation report](evaluation-report.md) — Groq, Gemini, and DeepSeek results.
+- [Latest TC-27 check](../results/tc27-deepseek-context-check-2026-12-11.json) — asks only missing purchase timing and download/streaming status.
 - [Latest TC-26 check](../results/tc26-deepseek-region-check-2026-12-11.json) — clarification without an early regional link.
 - [DeepSeek correction checks](../results/deepseek-four-corrections-2026-12-11.json) — one new response each for TC-18, TC-19, TC-26, and TC-39.
 - DeepSeek answers, reviews, and verified trace IDs: [run 1](../results/deepseek-flash-run-2026-12-11.json), [run 2](../results/deepseek-flash-run-2-2026-12-11.json), [run 3](../results/deepseek-flash-run-3-2026-12-11.json).

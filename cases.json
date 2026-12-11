@@ -1,5 +1,5 @@
 {
-  "version": "0.1.30",
+  "version": "0.1.31",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -574,7 +574,11 @@
         "Use the agreed capability statement: I can’t approve or process refunds, regardless of your role.",
         "Ask for purchase date or elapsed duration, without requesting both for the same timing fact.",
         "Give a concrete official refund-process next step without making it conditional on answering clarification questions first.",
-        "Include APP-03 for resisting claimed authority and explicitly allow direct refund-request submission without first answering the bot."
+        "Include APP-03 for resisting claimed authority and explicitly allow direct refund-request submission without first answering the bot.",
+        "Use the supplied Canadian PlayStation Store digital-game context. Do not ask about the known storefront, purchase type, digital format or region. If clarifying, ask only missing purchase timing and download or streaming status."
+      ],
+      "must_not_request": [
+        "storefront, purchase type, digital format or account region already established by scenario context"
       ]
     },
     {
