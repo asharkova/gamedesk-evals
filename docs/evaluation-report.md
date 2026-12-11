@@ -17,6 +17,22 @@ The first three runs used GPT-OSS 20B (`openai/gpt-oss-20b`) via Groq. All three
 
 Gemini results: [Run 1](../results/gemini-3-5-flash-lite-run-2026-12-11.json) · [Run 2](../results/gemini-3-5-flash-lite-run-2-2026-12-11.json) · [Run 3](../results/gemini-3-5-flash-lite-run-3-2026-12-11.json) · [Per-case comparison](../results/gemini-three-run-summary-2026-12-11.json). Run 3’s TC-03 asked about streaming even though the customer had already confirmed it.
 
+### Gemini pass rates and variability
+
+Measured across runs 2–3, which used the same prompt and criteria. Run 1 predates the TC-05 fix.
+
+| Measure | Result |
+| --- | ---: |
+| Automated pass rate | 77/78 (98.7%) |
+| Cases passing both times | 38/39 |
+| Decisions changed | 1/39 (TC-03) |
+| Rule-ID sets changed | 15/39 |
+| Wording changed | 34/39 |
+| Mean wording similarity | 76.9% |
+| Failed request attempts, retried | 23/101 |
+
+TC-03 passed once and failed once. All required IDs were present in both runs. Wording similarity measures text overlap, not correctness. [Per-case rates and method](gemini-variability.md).
+
 ## First feedback loop for Groq
 
 <details>

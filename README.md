@@ -45,3 +45,13 @@ Start the interface with `python3 server.py --provider gemini` or `--provider gr
 For a model comparison, freeze the prompt and criteria, use identical cases, and retain both raw result files. Current rules and prompt differ from the historical third run, so a new Gemini score alone is not a controlled comparison with that run. Live Gemini results require a configured key and are not implied by passing local tests.
 
 Integration references: [Gemini OpenAI compatibility and structured output](https://aistudio.google.com/docs/openai), [Gemini model catalogue](https://aistudio.google.com/docs/models).
+
+## Measure saved runs
+
+Calculate empirical pass rates and response variability without making API calls:
+
+```sh
+python3 analyze_runs.py results/gemini-3-5-flash-lite-run-2026-12-11.json results/gemini-3-5-flash-lite-run-2-2026-12-11.json results/gemini-3-5-flash-lite-run-3-2026-12-11.json --output results/gemini-pass-rates-variability-2026-12-11.json
+```
+
+The analyzer groups runs with matching saved prompts, criteria, model, and settings, reports request errors separately, and measures per-case pass rates, decision changes, rule-ID set changes, and wording similarity. See [Gemini variability results](docs/gemini-variability.md) for the observed results and definitions.
