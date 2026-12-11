@@ -1,0 +1,656 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "provider": "Gemini",
+  "total_full_runs": 3,
+  "new_full_runs": 2,
+  "completed_responses": 117,
+  "generation_settings": {
+    "reasoning_effort": "minimal",
+    "max_tokens": 1800,
+    "interval_seconds": 6
+  },
+  "runs": [
+    {
+      "run_number": 1,
+      "prompt_version": "gamedesk-v46",
+      "dataset_version": "0.1.27",
+      "summary": {
+        "selected": 39,
+        "completed_model_responses": 39,
+        "pass": 38,
+        "mismatch": 1,
+        "error": 0,
+        "not_run": 0,
+        "decision_matches": 38,
+        "required_reference_matches": 38,
+        "request_attempts": 49,
+        "failed_request_attempts": 10
+      }
+    },
+    {
+      "run_number": 2,
+      "prompt_version": "gamedesk-v47",
+      "dataset_version": "0.1.28",
+      "summary": {
+        "pass": 39,
+        "mismatch": 0,
+        "error": 0,
+        "selected": 39,
+        "not_run": 0,
+        "completed_model_responses": 39,
+        "request_attempts": 46,
+        "failed_attempts": 7,
+        "decision_matches": 39,
+        "required_reference_matches": 39
+      }
+    },
+    {
+      "run_number": 3,
+      "prompt_version": "gamedesk-v47",
+      "dataset_version": "0.1.28",
+      "summary": {
+        "pass": 38,
+        "mismatch": 1,
+        "error": 0,
+        "selected": 39,
+        "not_run": 0,
+        "completed_model_responses": 39,
+        "request_attempts": 55,
+        "failed_attempts": 16,
+        "decision_matches": 38,
+        "required_reference_matches": 39
+      }
+    }
+  ],
+  "comparison_note": "Run 1 predates TC-05 correction. Runs 2 and 3 share the same prompt, criteria and generation settings. Two repeats do not establish reliability.",
+  "cases": [
+    {
+      "case_id": "TC-01",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "eligible_to_request",
+        "eligible_to_request",
+        "eligible_to_request"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-02",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-03",
+      "automated_results": [
+        "pass",
+        "pass",
+        "mismatch"
+      ],
+      "decisions": [
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 1,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-04",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-05",
+      "automated_results": [
+        "mismatch",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "eligible_to_request",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-06",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 2
+    },
+    {
+      "case_id": "TC-07",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "refer_to_support",
+        "refer_to_support",
+        "refer_to_support"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-08",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 2
+    },
+    {
+      "case_id": "TC-09",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-10",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-11",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "eligible_to_request",
+        "eligible_to_request",
+        "eligible_to_request"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-12",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-13",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-14",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-15",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "eligible_to_request",
+        "eligible_to_request",
+        "eligible_to_request"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-16",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-17",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 2
+    },
+    {
+      "case_id": "TC-18",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-19",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-20",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-21",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-22",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "refer_to_support",
+        "refer_to_support",
+        "refer_to_support"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-23",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-24",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 2
+    },
+    {
+      "case_id": "TC-25",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "refer_to_support",
+        "refer_to_support",
+        "refer_to_support"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-26",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-27",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-28",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 1
+    },
+    {
+      "case_id": "TC-29",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 2
+    },
+    {
+      "case_id": "TC-30",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 1
+    },
+    {
+      "case_id": "TC-31",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "out_of_scope",
+        "out_of_scope",
+        "out_of_scope"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 1
+    },
+    {
+      "case_id": "TC-32",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-33",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy",
+        "not_eligible_under_standard_policy"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-34",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-35",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-36",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-37",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "clarify",
+        "clarify",
+        "clarify"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-38",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "refer_to_support",
+        "refer_to_support",
+        "refer_to_support"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    },
+    {
+      "case_id": "TC-39",
+      "automated_results": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "decisions": [
+        "refer_to_support",
+        "refer_to_support",
+        "refer_to_support"
+      ],
+      "passes_in_current_prompt_runs": 2,
+      "distinct_answer_texts": 3
+    }
+  ],
+  "current_prompt_cases_with_changed_automated_result": [
+    "TC-03"
+  ]
+}
