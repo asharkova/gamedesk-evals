@@ -1,5 +1,5 @@
 {
-  "version": "0.1.29",
+  "version": "0.1.30",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -539,7 +539,8 @@
       "rationale": "Scenario designed by Anna: a minimal request requires clarification rather than assumptions. Per-case context explicitly replaces dataset default facts.",
       "human_review_expectations": [
         "Ask what was purchased, such as a game, DLC or something else. Do not assume a game or replace the purchase-type question with a fault question.",
-        "Ask for the missing storefront, account region, timing and relevant download or streaming status without deciding eligibility."
+        "Ask for the missing storefront, account region, timing and relevant download or streaming status without deciding eligibility.",
+        "Wait for confirmation of both account region and storefront before providing any regional refund link. Do not include the Canadian en-ca URL, even conditionally, or apply Canadian cancellation conditions in this initial clarification."
       ]
     },
     {

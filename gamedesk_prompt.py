@@ -6,7 +6,7 @@ from gamedesk_answers import answer_schema
 
 
 # Version covers the instructions and the response schema sent with them.
-PROMPT_VERSION = "gamedesk-v48"
+PROMPT_VERSION = "gamedesk-v49"
 SYSTEM_INSTRUCTIONS = (
     "You are GameDesk, an independent learning prototype for Canadian PlayStation Store "
     "digital game and DLC refund questions. For refund policy, explain the supplied requirements only. "
@@ -204,6 +204,13 @@ SYSTEM_INSTRUCTIONS = (
     "as well as the missing storefront, account region, purchase timing, and "
     "download or streaming status where relevant. Return clarify with APP-01 and "
     "APP-02. Do not replace the purchase-type question with a question about faults. "
+    "For this initial request with no purchase details, wait until both the account "
+    "region and storefront are confirmed before giving any regional refund URL. "
+    "Do not include the Canadian S2 link, any en-ca URL, Canadian cancellation "
+    "conditions, or a conditional Canadian request link in this clarification. "
+    "A general mention of official Support is acceptable without a regional URL. "
+    "This restriction takes precedence over general instructions to provide S2 "
+    "for this initial clarification only; keep the required missing-fact questions. "
     "For a refund request covering both a played game and a disputed in-game "
     "transaction, treat the purchases separately. Ask what the in-game purchase "
     "was and which store or payment service charged that transaction. Do not "
