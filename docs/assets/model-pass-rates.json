@@ -2,8 +2,8 @@
   "id": "gamedesk-model-pass-preview",
   "title": "Pass rates across three runs",
   "description": "Both automated checks passed · 39 planned test cases per run",
-  "summary": "GPT-OSS 20B via Groq passed 12, 12 and 32 of 39 cases. Gemini 3.5 Flash-Lite passed 38, 39 and 38 of 39. Historical runs include prompt and criteria changes; only Gemini runs 2 and 3 use the same prompt and criteria. Run numbers identify each model's own sequence, not simultaneous trials.",
-  "height": 360,
+  "summary": "GPT-OSS 20B via Groq passed 12, 12 and 32 of 39 cases. Gemini 3.5 Flash-Lite passed 38, 39 and 38 of 39. DeepSeek Flash passed 39, 39, 39 of 39. Prompt and criteria changes separate historical runs. Gemini runs 2–3 and DeepSeek runs 2–3 each use a fixed prompt within their pair. Run numbers are each model’s sequence, not simultaneous controlled comparisons.",
+  "height": 400,
   "spec": {
     "type": "line",
     "x": "Run",
@@ -94,6 +94,30 @@
       38,
       39,
       "Same prompt as Gemini run 2; TC-03 mismatched"
+    ],
+    [
+      "Run 1",
+      "DeepSeek Flash",
+      1.0,
+      39,
+      39,
+      "Before the four-case and TC-26 link fixes"
+    ],
+    [
+      "Run 2",
+      "DeepSeek Flash",
+      1.0,
+      39,
+      39,
+      "Same current prompt and criteria as DeepSeek run 3"
+    ],
+    [
+      "Run 3",
+      "DeepSeek Flash",
+      1.0,
+      39,
+      39,
+      "Same current prompt and criteria as DeepSeek run 2"
     ]
   ]
 }

@@ -2,7 +2,7 @@
 
 Updated December 11, 2026 · 39 test cases per run
 
-![Automated pass rates across three runs: GPT-OSS 20B via Groq scored 30.8%, 30.8%, and 82.1%; Gemini 3.5 Flash-Lite scored 97.4%, 100%, and 97.4%.](assets/model-pass-rates.png)
+![Automated pass rates: GPT-OSS 20B via Groq scored 30.8%, 30.8%, and 82.1%; Gemini 3.5 Flash-Lite scored 97.4%, 100%, and 97.4%; DeepSeek Flash scored 100% in all three runs.](assets/model-pass-rates.png)
 
 ## Pass rates
 
@@ -12,11 +12,29 @@ A pass requires the expected decision and all required rule IDs.
 | --- | ---: | ---: | ---: |
 | GPT-OSS 20B via Groq | 12/39 (30.8%) | 12/39 (30.8%) | 32/39 (82.1%) |
 | Gemini 3.5 Flash-Lite | 38/39 (97.4%) | 39/39 (100%) | 38/39 (97.4%) |
-| DeepSeek Flash | 39/39 (100%) | — | — |
+| DeepSeek Flash | 39/39 (100%) | 39/39 (100%) | 39/39 (100%) |
 
-Prompts and criteria changed across the historical runs. Only Gemini runs 2–3 used the same prompt and criteria. The chart shows each model’s run sequence, not simultaneous trials; the gap cannot be attributed to model choice alone.
+Prompts and criteria changed across historical runs. Gemini runs 2–3 share one prompt and criteria; DeepSeek runs 2–3 share the current prompt and criteria. These pairs use different prompts, so the chart is a record of run sequences, not a controlled model comparison.
 
-DeepSeek has one run, so its response variability is not measured and it is not included in the three-run chart. It used the same policy prompt and criteria as Gemini runs 2–3, with JSON-mode formatting guidance and thinking disabled. Despite 39 automated passes, content review found issues in TC-18, TC-19, TC-26, and TC-39. Four correction checks passed with the requested changes. A further TC-26 check removed the early Canadian link and passed both automated checks and content review. These checks do not change the original 39/39 full-run score.
+DeepSeek run 1 predates the four-case and TC-26 link fixes. Runs 2–3 used the current prompt with thinking disabled and JSON-mode output. All 78 new response traces and their scores are verified in Phoenix. Run 3 resumed after one connection reset; the failed attempt was retained and completed answers were not regenerated.
+
+## DeepSeek response variability
+
+Measured across runs 2–3:
+
+| Measure | Result |
+| --- | ---: |
+| Automated passes | 78/78 (100%) |
+| Cases passing both times | 39/39 |
+| Cases with changed decisions | 0/39 |
+| Cases with changed rule-ID sets | 10/39 |
+| Cases with changed wording | 37/39 |
+| Mean wording similarity | 57.2% |
+| Failed request attempts | 1/79 |
+
+TC-18/19 omitted unasked payment guidance, TC-26 asked purchase type without a regional link, and TC-39 asked both transaction questions in both runs. Content review still found an early Canadian link in TC-34 in both runs, plus other wording and factual-detail issues recorded with the answers. Automated passes do not establish factual correctness.
+
+Wording similarity measures text overlap, not answer quality. Two repeats per case are a small sample. [Per-case rates, variation, and method](../results/deepseek-pass-rates-variability-2026-12-11.json).
 
 ## Gemini response variability
 
@@ -40,7 +58,7 @@ Wording variation does not establish a factual error. The automated checks do no
 - [Evaluation report](evaluation-report.md) — Groq, Gemini, and DeepSeek results.
 - [Latest TC-26 check](../results/tc26-deepseek-region-check-2026-12-11.json) — clarification without an early regional link.
 - [DeepSeek correction checks](../results/deepseek-four-corrections-2026-12-11.json) — one new response each for TC-18, TC-19, TC-26, and TC-39.
-- [DeepSeek run 1](../results/deepseek-flash-run-2026-12-11.json) — all 39 answers, agent review notes, and verified Phoenix trace IDs.
+- DeepSeek answers, reviews, and verified trace IDs: [run 1](../results/deepseek-flash-run-2026-12-11.json), [run 2](../results/deepseek-flash-run-2-2026-12-11.json), [run 3](../results/deepseek-flash-run-3-2026-12-11.json).
 - Gemini responses and traces: [run 1](../results/gemini-3-5-flash-lite-run-2026-12-11.json), [run 2](../results/gemini-3-5-flash-lite-run-2-2026-12-11.json), [run 3](../results/gemini-3-5-flash-lite-run-3-2026-12-11.json).
 - [Per-case pass rates, variability, and method](gemini-variability.md).
 - [Chart data](assets/model-pass-rates.json).
