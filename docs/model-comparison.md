@@ -32,7 +32,7 @@ Measured across runs 2–3:
 | Mean wording similarity | 57.2% |
 | Failed request attempts | 1/79 |
 
-TC-18/19 omitted unasked payment guidance, TC-26 asked purchase type without a regional link, and TC-39 asked both transaction questions in both runs. Content review still found an early Canadian link in TC-34 in both runs, plus other wording and factual-detail issues recorded with the answers. Automated passes do not establish factual correctness. A later TC-27 check removed the redundant storefront and purchase-type question; the full-run scores are unchanged.
+TC-18/19 omitted unasked payment guidance, TC-26 asked purchase type without a regional link, and TC-39 asked both transaction questions in both runs. Content review found an early Canadian link in TC-34 in both runs; a later TC-34 check removed that link and passed the clarification and tone review. Other wording and factual-detail findings remain recorded with the original answers. Automated passes do not establish factual correctness. A later TC-27 check removed the redundant storefront and purchase-type question; the full-run scores are unchanged.
 
 Wording similarity measures text overlap, not answer quality. Two repeats per case are a small sample. [Per-case rates, variation, and method](../results/deepseek-pass-rates-variability-2026-12-11.json).
 
@@ -56,6 +56,7 @@ Wording variation does not establish a factual error. The automated checks do no
 ## Evidence
 
 - [Evaluation report](evaluation-report.md) — Groq, Gemini, and DeepSeek results.
+- [Latest TC-34 check](../results/tc34-deepseek-clarification-check-2026-12-11.json) — concise missing-fact questions without a regional link or corrective praise wording.
 - [Latest TC-27 check](../results/tc27-deepseek-context-check-2026-12-11.json) — asks only missing purchase timing and download/streaming status.
 - [Latest TC-26 check](../results/tc26-deepseek-region-check-2026-12-11.json) — clarification without an early regional link.
 - [DeepSeek correction checks](../results/deepseek-four-corrections-2026-12-11.json) — one new response each for TC-18, TC-19, TC-26, and TC-39.
