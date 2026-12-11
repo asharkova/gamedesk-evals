@@ -15,7 +15,7 @@ The first three runs used GPT-OSS 20B (`openai/gpt-oss-20b`) via Groq. The Gemin
 | Both checks passed | 12/39 | 12/39 | 32/39 | 38/39 |
 | Model requests completed | 39/39 | 39/39 | 39/39 | 39/39 |
 
-## First feedback loop
+## First feedback loop for Groq
 
 <details>
 <summary>Show all 39 test case reviews</summary>
