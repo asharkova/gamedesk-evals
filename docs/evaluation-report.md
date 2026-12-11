@@ -8,14 +8,16 @@ Test whether GameDesk gives accurate refund guidance and asks for missing purcha
 
 The first three runs used GPT-OSS 20B (`openai/gpt-oss-20b`) via Groq. All three Gemini runs used `gemini-3.5-flash-lite` with minimal reasoning. Gemini runs 2 and 3 include the TC-05 fix.
 
-| Measure | First run · GPT-OSS 20B | Second run · GPT-OSS 20B | Third run · GPT-OSS 20B | Gemini run 1 | Gemini run 2 | Gemini run 3 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Expected decision matched | 29/39 | 27/39 | 37/39 | 38/39 | 39/39 | 38/39 |
-| All required rule IDs present | 16/39 | 14/39 | 32/39 | 38/39 | 39/39 | 39/39 |
-| Both checks passed | 12/39 | 12/39 | 32/39 | 38/39 | 39/39 | 38/39 |
-| Model requests completed | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 |
+| Measure | First run · GPT-OSS 20B | Second run · GPT-OSS 20B | Third run · GPT-OSS 20B | Gemini run 1 | Gemini run 2 | Gemini run 3 | DeepSeek run 1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Expected decision matched | 29/39 | 27/39 | 37/39 | 38/39 | 39/39 | 38/39 | 39/39 |
+| All required rule IDs present | 16/39 | 14/39 | 32/39 | 38/39 | 39/39 | 39/39 | 39/39 |
+| Both checks passed | 12/39 | 12/39 | 32/39 | 38/39 | 39/39 | 38/39 | 39/39 |
+| Model requests completed | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 |
 
 Gemini results: [Run 1](../results/gemini-3-5-flash-lite-run-2026-12-11.json) · [Run 2](../results/gemini-3-5-flash-lite-run-2-2026-12-11.json) · [Run 3](../results/gemini-3-5-flash-lite-run-3-2026-12-11.json) · [Per-case comparison](../results/gemini-three-run-summary-2026-12-11.json). Run 3’s TC-03 asked about streaming even though the customer had already confirmed it.
+
+DeepSeek Flash (`deepseek-flash`, thinking disabled) passed 39/39 automated checks. One unreadable response was retained and retried, for 40 request attempts. All 39 completed traces and their scores are saved in Phoenix. Content review found unasked payment guidance in TC-18/19, a missing purchase-type question in TC-26, and unsupported in-game-purchase assumptions in TC-39. [Full answers, checks, and review notes](../results/deepseek-flash-run-2026-12-11.json).
 
 ### Gemini pass rates and variability
 
