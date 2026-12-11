@@ -73,7 +73,6 @@ Third run: 23 cases remain pending because of Groq’s daily quota. Scores cover
 
 ## Next steps
 
-- Resume the third run from TC-17 with the same prompt and criteria when Groq quota is available.
 
 - Address the remaining response-quality issues and rerun the affected cases.
 - Add configurable repeated runs per scenario to measure per-scenario pass rates and response variability.
