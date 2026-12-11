@@ -2,27 +2,23 @@
 
 ## EVALUATION GOAL
 
-When someone asks GameDesk for a refund, can the bot give them a clear next step without guessing about their purchase? The evaluation covers 39 simulated support scenarios based on the Canadian PlayStation Store refund policy, from straightforward refunds to disputed in-game purchases.
+Test whether GameDesk gives accurate refund guidance and asks for missing purchase details across 39 simulated Canadian PlayStation Store scenarios.
 
 ## EVALUATION RESULTS
 
-On November 13, 2026, 39 test cases were run against Groq. The Python evaluator checked whether the model returned the expected decision and supplied all required rule IDs. Arize Phoenix recorded the responses and displayed their evaluation annotations.
+The first three runs used GPT-OSS 20B (`openai/gpt-oss-20b`) via Groq. The Gemini run used `gemini-3.5-flash-lite` with minimal reasoning.
 
-| Measure | First run | Second run | Third run | Gemini 3.5 Flash-Lite |
+| Measure | First run · GPT-OSS 20B | Second run · GPT-OSS 20B | Third run · GPT-OSS 20B | Gemini 3.5 Flash-Lite |
 | --- | ---: | ---: | ---: | ---: |
 | Expected decision matched | 29/39 | 27/39 | 37/39 | 38/39 |
 | All required rule IDs present | 16/39 | 14/39 | 32/39 | 38/39 |
 | Both checks passed | 12/39 | 12/39 | 32/39 | 38/39 |
 | Model requests completed | 39/39 | 39/39 | 39/39 | 39/39 |
 
-Third run completed across December 10–11 after a quota interruption. Automated checks do not measure factual correctness; criteria changed during the feedback loop. Mismatches: TC-16, TC-20, TC-24, TC-27, TC-35, TC-36, and TC-38. [Saved results and response review](../results/third-run-2026-12-10.json). Subsequent correction checks passed for TC-16, TC-20, TC-24, TC-27, TC-35, and TC-36; TC-38 verification remains quota-blocked. [Correction evidence](../results/mismatch-fixes-2026-12-11.json) · [TC-27 check](../results/tc27-followup-2026-12-11.json). Latest wording updates for TC-24, TC-35, and TC-36 are pending verification because of the daily quota. [Attempt record](../results/wording-fixes-2026-12-11.json).
+Automated passes check the decision and required rule IDs, not factual correctness. Prompts and criteria changed between runs, so these scores are not a controlled model comparison.
 
-Gemini completed all 39 cases with minimal reasoning. TC-05 was the only automated mismatch: it assumed an unknown download status. Two subsequent single-case Gemini checks passed after the clarification fix; the original full-run score remains 38/39. [TC-05 correction](../results/tc05-gemini-check-2026-12-11.json) · [Repeat check](../results/tc05-gemini-repeat-20261211T163752Z-gamedesk-v47.json). Passing answers still had wording issues, recorded in the response review. All 39 traces and scores are saved in Phoenix. The older Groq run used different prompt and criteria versions, so the scores are not a controlled comparison. [Full results and response review](../results/gemini-3-5-flash-lite-run-2026-12-11.json) · [Model selection](../results/gemini-model-availability-2026-12-11.json).
-
-> [!NOTE]
-> **INVESTIGATION IN PROGRESS**
->
-> Ten cases changed from pass to mismatch or vice versa despite the identical totals. The review is looking at what changed in the answers and which checks drove the differences.
+- **Groq:** Six of the third run’s seven mismatches passed separate correction checks. TC-38’s Groq check and the latest wording checks remain quota-blocked. [Third run](../results/third-run-2026-12-10.json) · [Corrections](../results/mismatch-fixes-2026-12-11.json).
+- **Gemini:** TC-05 was the only mismatch. It assumed a missing download status. After the fix, two separate checks passed; the original full-run score remains 38/39. [Full run and content review](../results/gemini-3-5-flash-lite-run-2026-12-11.json) · [TC-05 checks](../results/tc05-gemini-check-2026-12-11.json) · [Repeat](../results/tc05-gemini-repeat-20261211T163752Z-gamedesk-v47.json).
 
 ## First feedback loop
 
@@ -75,7 +71,6 @@ Gemini completed all 39 cases with minimal reasoning. TC-05 was the only automat
 
 ## Next steps
 
-
-- Address the remaining response-quality issues and rerun the affected cases.
-- Add configurable repeated runs per scenario to measure per-scenario pass rates and response variability.
-- Review all 39 responses from the first Groq run on November 13, 2026, and calculate the false-approval rate. Confirm that the saved results correspond to the run with 29/39 matching decisions.
+- Fix the remaining response-quality issues and rerun those cases.
+- Add repeated runs to measure pass rates and response variability.
+- Verify the first-run records and calculate the false-approval rate across all 39 answers.
