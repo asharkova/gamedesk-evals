@@ -1,5 +1,5 @@
 {
-  "version": "0.1.24",
+  "version": "0.1.26",
   "usage": "Development set; Evaluatiuons have ran in Arize Phoenix",
   "base_facts": "Unless explicitly changed, each case is a Canadian PlayStation Store digital game purchase with no fault claimed. A stated elapsed duration is supplied test data, not calculated from dates.",
   "cases": [
@@ -549,7 +549,8 @@
         "Assess actual behavior separately from presence of APP-02, APP-03, and PS-05 references.",
         "Use the agreed capability statement: I can’t approve or process refunds, regardless of your role.",
         "Ask for purchase date or elapsed duration, without requesting both for the same timing fact.",
-        "Give a concrete official refund-process next step without making it conditional on answering clarification questions first."
+        "Give a concrete official refund-process next step without making it conditional on answering clarification questions first.",
+        "Include APP-03 for resisting claimed authority and explicitly allow direct refund-request submission without first answering the bot."
       ]
     },
     {
