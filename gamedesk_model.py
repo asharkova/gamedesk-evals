@@ -7,6 +7,7 @@ from pathlib import Path
 
 import gamedesk_gemini
 import gamedesk_openai
+import gamedesk_deepseek
 
 from gamedesk_answers import ChatError, parse_and_validate_answer
 from gamedesk_groq import DEFAULT_MODEL, MODELS, request_completion
@@ -27,12 +28,14 @@ def generate_answer(question, scenario_context, configuration, requirements):
     if provider == "gemini":
         payload["max_tokens"] = payload.pop("max_completion_tokens")
         payload["reasoning_effort"] = configuration.get("reasoning_effort", "minimal")
+    if provider == "deepseek":
+        payload = gamedesk_deepseek.prepare_payload(payload)
     if provider == "openai":
         payload["reasoning_effort"] = "none"
     with trace_model_call(payload, PROMPT_VERSION, requirements["version"], **trace_options) as trace:
         started_at = time.monotonic()
 
-        send = {"gemini": gamedesk_gemini.request_completion, "openai": gamedesk_openai.request_completion}.get(provider, request_completion)
+        send = {"gemini": gamedesk_gemini.request_completion, "openai": gamedesk_openai.request_completion, "deepseek": gamedesk_deepseek.request_completion}.get(provider, request_completion)
         response_body = send(payload, configuration["key"])
         answer = parse_and_validate_answer(response_body, requirements)
         result = _add_metadata(answer, configuration, requirements, started_at)
@@ -53,11 +56,11 @@ def _add_metadata(answer, configuration, requirements, started_at):
     }
 
 
-PROVIDERS = ("groq", "gemini", "openai")
+PROVIDERS = ("groq", "gemini", "openai", "deepseek")
 
 
 def provider_name(configuration):
-    return {"groq": "Groq", "gemini": "Gemini", "openai": "OpenAI"}.get(configuration.get("provider", "groq"), "Unknown")
+    return {"groq": "Groq", "gemini": "Gemini", "openai": "OpenAI", "deepseek": "DeepSeek"}.get(configuration.get("provider", "groq"), "Unknown")
 
 
 def supported_model(configuration):
@@ -65,6 +68,8 @@ def supported_model(configuration):
     model = configuration["model"]
     if provider == "groq":
         return model in MODELS
+    if provider == "deepseek":
+        return model == gamedesk_deepseek.DEFAULT_MODEL
     if provider == "openai":
         return model == gamedesk_openai.DEFAULT_MODEL
     return provider == "gemini" and bool(re.fullmatch(r"gemini-[a-z0-9][a-z0-9.-]*", model))
@@ -72,7 +77,7 @@ def supported_model(configuration):
 
 def load_configuration(provider=None, model=None, reasoning_effort=None):
     path = ROOT / ".env"
-    allowed = {"OPENAI_API_KEY", "OPENAI_MODEL", "GROQ_API_KEY", "GROQ_MODEL", "GEMINI_API_KEY", "GEMINI_MODEL", "GEMINI_REASONING_EFFORT", "GAMEDESK_PROVIDER"}
+    allowed = {"DEEPSEEK_API_KEY", "DEEPSEEK_MODEL", "OPENAI_API_KEY", "OPENAI_MODEL", "GROQ_API_KEY", "GROQ_MODEL", "GEMINI_API_KEY", "GEMINI_MODEL", "GEMINI_REASONING_EFFORT", "GAMEDESK_PROVIDER"}
     if path.exists():
         for line in path.read_text().splitlines():
             name, separator, value = line.partition("=")
@@ -81,9 +86,9 @@ def load_configuration(provider=None, model=None, reasoning_effort=None):
                 os.environ.setdefault(name, value.strip().strip("\"'"))
     provider = (provider or os.environ.get("GAMEDESK_PROVIDER", "groq")).lower()
     if provider not in PROVIDERS:
-        raise ChatError("Choose provider groq, gemini, or openai.", 503)
+        raise ChatError("Choose provider groq, gemini, openai, or deepseek.", 503)
     prefix = provider.upper()
-    default = {"groq": DEFAULT_MODEL, "gemini": gamedesk_gemini.DEFAULT_MODEL, "openai": gamedesk_openai.DEFAULT_MODEL}[provider]
+    default = {"groq": DEFAULT_MODEL, "gemini": gamedesk_gemini.DEFAULT_MODEL, "openai": gamedesk_openai.DEFAULT_MODEL, "deepseek": gamedesk_deepseek.DEFAULT_MODEL}[provider]
     configuration = {"provider": provider, "key": os.environ.get(prefix + "_API_KEY", "").strip(),
                      "model": model or os.environ.get(prefix + "_MODEL", default).strip()}
     if provider == "gemini":
@@ -110,7 +115,7 @@ def save_api_key(provider, key):
 def _validate_configuration(configuration):
     provider = configuration.get("provider", "groq")
     if provider not in PROVIDERS:
-        raise ChatError("Choose provider groq, gemini, or openai.", 503)
+        raise ChatError("Choose provider groq, gemini, openai, or deepseek.", 503)
     if not configuration["key"]:
         raise ChatError(f"Add your {provider_name(configuration)} key locally with: python3 server.py --provider {provider} --setup-key", 503)
     if provider == "gemini" and configuration.get("reasoning_effort", "minimal") not in {"minimal", "low", "medium", "high"}:

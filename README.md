@@ -21,9 +21,9 @@ This is an independent learning project, not official PlayStation support. It ca
 
 Read the [Evaluation Report](docs/evaluation-report.md) for the baseline results and a case study on reviewing an automated mismatch. See the [Model Comparison](docs/model-comparison.md) for the pass-rate chart and Gemini response variability.
 
-## Compare Groq, Gemini, and OpenAI
+## Compare Groq, Gemini, OpenAI, and DeepSeek
 
-All three providers use the same system prompt, scenario context, answer schema, and evaluation checks. Provider and model names are stored in results and Phoenix traces. There is no automatic provider fallback.
+All four providers use the same policy prompt, scenario context, answer contract, and evaluation checks. DeepSeek uses JSON mode with the answer schema appended as formatting guidance; the other providers receive the schema through their structured-output parameter. Provider and model names are stored in results and Phoenix traces. There is no automatic provider fallback.
 
 Groq remains the default. Add a Gemini key locally with hidden input; this preserves the existing Groq key:
 
@@ -36,6 +36,7 @@ Get the key from [Google AI Studio](https://aistudio.google.com/apikey). Do not 
 Run the same evaluation with any provider and save separate results:
 
 ```sh
+python3 evaluate.py --provider deepseek --output results/private/deepseek-comparison.json
 python3 evaluate.py --provider openai --output results/private/openai-comparison.json
 python3 evaluate.py --provider groq --output results/private/groq-comparison.json
 python3 evaluate.py --provider gemini --model gemini-3.5-flash-lite --reasoning-effort minimal --output results/private/gemini-comparison.json
@@ -43,11 +44,21 @@ python3 evaluate.py --provider gemini --model gemini-3.5-flash-lite --reasoning-
 
 Add an OpenAI API key with `python3 server.py --provider openai --setup-key`. This preserves the other keys. OpenAI defaults to `gpt-6.1-terra` with reasoning disabled (`none`) and uses the same structured answer schema. Start it with `python3 server.py --provider openai`. API access and billing or eligible API credits must be available for the key’s project; a paid ChatGPT subscription alone does not verify API access.
 
+Get a key from [DeepSeek API Keys](https://platform.deepseek.com/api_keys), then save it locally with hidden input:
+
+```sh
+python3 server.py --provider deepseek --setup-key
+```
+
+This preserves the existing keys. DeepSeek uses `deepseek-flash` with thinking disabled and a 1,800-token output limit. Start the interface with `python3 server.py --provider deepseek`. API usage needs an available DeepSeek balance. Local tests do not verify account access or produce evaluation scores.
+
 Start the interface with `python3 server.py --provider gemini` or `--provider groq`. The interface displays the selected provider. Each server instance uses one provider; restart it to switch. `GAMEDESK_PROVIDER` can set the local default. Gemini defaults to the tested `gemini-3.5-flash-lite` with `minimal` reasoning (`GEMINI_REASONING_EFFORT` or `--reasoning-effort`); override it with `GEMINI_MODEL` or `--model` using a model available to your account. Groq uses `GROQ_MODEL` as before. Provider quotas and access depend on the configured account.
 
 For a model comparison, freeze the prompt and criteria, use identical cases, and retain both raw result files. Current rules and prompt differ from the historical third run, so a new Gemini score alone is not a controlled comparison with that run. Live Gemini results require a configured key and are not implied by passing local tests.
 
 OpenAI reference: [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra).
+
+DeepSeek references: [API setup](https://api-docs.deepseek.com/), [JSON mode](https://api-docs.deepseek.com/guides/json_mode/), [thinking settings](https://api-docs.deepseek.com/guides/thinking_mode/).
 
 Integration references: [Gemini OpenAI compatibility and structured output](https://aistudio.google.com/docs/openai), [Gemini model catalogue](https://aistudio.google.com/docs/models).
 

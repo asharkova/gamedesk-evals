@@ -77,10 +77,10 @@ def make_handler(configuration, requirements):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run GameDesk locally with Groq, Gemini, or OpenAI.")
+    parser = argparse.ArgumentParser(description="Run GameDesk locally with Groq, Gemini, OpenAI, or DeepSeek.")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--setup-key", action="store_true")
-    parser.add_argument("--provider", choices=PROVIDERS, help="Select groq, gemini, or openai.")
+    parser.add_argument("--provider", choices=PROVIDERS, help="Select groq, gemini, openai, or deepseek.")
     parser.add_argument("--model", help="Model identifier for the selected provider.")
     parser.add_argument("--reasoning-effort", choices=("minimal", "low", "medium", "high"), help="Gemini thinking setting; defaults to minimal.")
     args = parser.parse_args()

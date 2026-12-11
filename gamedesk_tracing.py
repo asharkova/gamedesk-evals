@@ -67,7 +67,7 @@ def trace_model_call(payload, prompt_version, requirements_version, provider="Gr
         "openinference.span.kind": "LLM", "llm.provider": provider.lower(),
         "llm.model_name": payload["model"], "input.value": payload["messages"][-1]["content"],
         "input.mime_type": "application/json",
-        "llm.invocation_parameters": json.dumps({key: payload[key] for key in ("max_completion_tokens", "max_tokens", "reasoning_effort") if key in payload}),
+        "llm.invocation_parameters": json.dumps({key: payload[key] for key in ("max_completion_tokens", "max_tokens", "reasoning_effort", "thinking") if key in payload}),
         "metadata": json.dumps({"prompt_version": prompt_version, "requirements_version": requirements_version}),
     }
     for index, message in enumerate(payload["messages"]):

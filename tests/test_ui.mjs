@@ -326,3 +326,14 @@ test('OpenAI backend labels live output with the selected provider', async () =>
   await page.select('#question-form').dispatch('submit');
   assert.equal(page.select('#connection-status').textContent, 'Connected to OpenAI');
 });
+
+test('DeepSeek backend labels live output with the selected provider', async () => {
+  const page = await loadController(async () => ({ ...result, provider: 'DeepSeek', model: 'deepseek-flash' }), {
+    backendStatus: { configured: true, provider: 'DeepSeek', model: 'deepseek-flash' },
+  });
+  assert.equal(page.select('#answer-mode option[value="live"]').textContent, 'Live AI · DeepSeek');
+  assert.match(page.select('#mode-notice').textContent, /Sent to DeepSeek/);
+  page.select('#question').value = 'Refund?';
+  await page.select('#question-form').dispatch('submit');
+  assert.equal(page.select('#connection-status').textContent, 'Connected to DeepSeek');
+});
