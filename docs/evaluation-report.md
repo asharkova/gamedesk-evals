@@ -66,6 +66,6 @@ The first three runs used GPT-OSS 20B (`openai/gpt-oss-20b`) via Groq. The Gemin
 
 ## Next steps
 
-- Fix the remaining response-quality issues and rerun those cases.
+- [x] Fix the remaining response-quality issues and rerun those cases.
 - Add repeated runs to measure pass rates and response variability.
 - Verify the first-run records and calculate the false-approval rate across all 39 answers.
