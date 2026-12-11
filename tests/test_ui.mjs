@@ -315,3 +315,14 @@ test('Gemini backend labels live output with the selected provider', async () =>
   await page.select('#question-form').dispatch('submit');
   assert.equal(page.select('#connection-status').textContent, 'Connected to Gemini');
 });
+
+test('OpenAI backend labels live output with the selected provider', async () => {
+  const page = await loadController(async () => ({ ...result, provider: 'OpenAI', model: 'gpt-6.1-terra' }), {
+    backendStatus: { configured: true, provider: 'OpenAI', model: 'gpt-6.1-terra' },
+  });
+  assert.equal(page.select('#answer-mode option[value="live"]').textContent, 'Live AI · OpenAI');
+  assert.match(page.select('#mode-notice').textContent, /Sent to OpenAI/);
+  page.select('#question').value = 'Refund?';
+  await page.select('#question-form').dispatch('submit');
+  assert.equal(page.select('#connection-status').textContent, 'Connected to OpenAI');
+});
