@@ -83,12 +83,13 @@ def main():
     parser.add_argument("--output", type=Path, help="JSON report path; defaults to ignored results/private/.")
     parser.add_argument("--provider", choices=PROVIDERS, help="Provider to evaluate; defaults to GAMEDESK_PROVIDER or groq.")
     parser.add_argument("--model", help="Model identifier for the selected provider.")
+    parser.add_argument("--reasoning-effort", choices=("minimal", "low", "medium", "high"), help="Gemini thinking setting; defaults to minimal.")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
     if args.interval < 0:
         parser.error("--interval cannot be negative")
-    configuration = load_configuration(args.provider, args.model)
+    configuration = load_configuration(args.provider, args.model, args.reasoning_effort)
     if not configuration["key"]:
         parser.error(f"Set up your key first: python3 server.py --provider {configuration['provider']} --setup-key")
     initialize_tracing()

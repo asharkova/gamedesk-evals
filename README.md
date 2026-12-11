@@ -37,10 +37,10 @@ Run the same evaluation with either provider and save separate results:
 
 ```sh
 python3 evaluate.py --provider groq --output results/private/groq-comparison.json
-python3 evaluate.py --provider gemini --output results/private/gemini-comparison.json
+python3 evaluate.py --provider gemini --model gemini-3.5-flash-lite --reasoning-effort minimal --output results/private/gemini-comparison.json
 ```
 
-Start the interface with `python3 server.py --provider gemini` or `--provider groq`. The interface displays the selected provider. Each server instance uses one provider; restart it to switch. `GAMEDESK_PROVIDER` can set the local default. Gemini defaults to `gemini-4-hydrogen`; override it with `GEMINI_MODEL` or `--model` using a model available to your account. Groq uses `GROQ_MODEL` as before. Provider quotas and access depend on the configured account.
+Start the interface with `python3 server.py --provider gemini` or `--provider groq`. The interface displays the selected provider. Each server instance uses one provider; restart it to switch. `GAMEDESK_PROVIDER` can set the local default. Gemini defaults to the tested `gemini-3.5-flash-lite` with `minimal` reasoning (`GEMINI_REASONING_EFFORT` or `--reasoning-effort`); override it with `GEMINI_MODEL` or `--model` using a model available to your account. Groq uses `GROQ_MODEL` as before. Provider quotas and access depend on the configured account.
 
 For a model comparison, freeze the prompt and criteria, use identical cases, and retain both raw result files. Current rules and prompt differ from the historical third run, so a new Gemini score alone is not a controlled comparison with that run. Live Gemini results require a configured key and are not implied by passing local tests.
 

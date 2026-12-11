@@ -38,10 +38,21 @@ class GeminiTests(unittest.TestCase):
         self.assertEqual(sent["response_format"], expected["response_format"])
         self.assertEqual(sent["max_tokens"], expected["max_completion_tokens"])
         self.assertNotIn("max_completion_tokens", sent)
+        self.assertEqual(sent["reasoning_effort"], "minimal")
         self.assertEqual(result["provider"], "Gemini")
         self.assertEqual(result["model"], gemini.DEFAULT_MODEL)
         self.assertNotIn(self.config["key"], json.dumps(result))
         self.assertNotIn(self.config["key"], req.data.decode())
+
+    @patch("gamedesk_gemini.urlopen")
+    def test_reasoning_setting_is_explicit_and_invalid_values_do_not_send(self, google):
+        google.return_value = self.response()
+        model.generate_answer("Question", "", {**self.config, "reasoning_effort": "low"}, self.requirements)
+        self.assertEqual(json.loads(google.call_args.args[0].data)["reasoning_effort"], "low")
+        google.reset_mock()
+        with self.assertRaisesRegex(model.ChatError, "reasoning effort"):
+            model.generate_answer("Question", "", {**self.config, "reasoning_effort": "invalid"}, self.requirements)
+        google.assert_not_called()
 
     @patch("gamedesk_groq.urlopen")
     @patch("gamedesk_gemini.urlopen")

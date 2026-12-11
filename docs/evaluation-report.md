@@ -8,16 +8,16 @@ When someone asks GameDesk for a refund, can the bot give them a clear next step
 
 On November 13, 2026, 39 test cases were run against Groq. The Python evaluator checked whether the model returned the expected decision and supplied all required rule IDs. Arize Phoenix recorded the responses and displayed their evaluation annotations.
 
-| Measure | First run | Second run | Third run | Gemini (blocked) |
+| Measure | First run | Second run | Third run | Gemini 3.5 Flash-Lite |
 | --- | ---: | ---: | ---: | ---: |
-| Expected decision matched | 29/39 | 27/39 | 37/39 | N/A |
-| All required rule IDs present | 16/39 | 14/39 | 32/39 | N/A |
-| Both checks passed | 12/39 | 12/39 | 32/39 | N/A |
-| Model requests completed | 39/39 | 39/39 | 39/39 | 0/39 |
+| Expected decision matched | 29/39 | 27/39 | 37/39 | 38/39 |
+| All required rule IDs present | 16/39 | 14/39 | 32/39 | 38/39 |
+| Both checks passed | 12/39 | 12/39 | 32/39 | 38/39 |
+| Model requests completed | 39/39 | 39/39 | 39/39 | 39/39 |
 
 Third run completed across December 10–11 after a quota interruption. Automated checks do not measure factual correctness; criteria changed during the feedback loop. Mismatches: TC-16, TC-20, TC-24, TC-27, TC-35, TC-36, and TC-38. [Saved results and response review](../results/third-run-2026-12-10.json). Subsequent correction checks passed for TC-16, TC-20, TC-24, TC-27, TC-35, and TC-36; TC-38 verification remains quota-blocked. [Correction evidence](../results/mismatch-fixes-2026-12-11.json) · [TC-27 check](../results/tc27-followup-2026-12-11.json). Latest wording updates for TC-24, TC-35, and TC-36 are pending verification because of the daily quota. [Attempt record](../results/wording-fixes-2026-12-11.json).
 
-Gemini attempt on December 11: Hydrogen returned service-unavailable errors; a separate Flash attempt returned a timeout and a service error. No answers were obtained, so these are infrastructure failures rather than test mismatches. Failed-request traces are saved in Phoenix. [Flash attempt record](../results/gemini-full-run-2026-12-11.json) · [Hydrogen attempt record](../results/gemini-hydrogen-unavailable-2026-12-11.json). A future comparison needs both models evaluated with the same current prompt and criteria.
+Gemini completed all 39 cases with minimal reasoning. TC-05 was the only automated mismatch: it assumed an unknown download status. Passing answers still had wording issues, recorded in the response review. All 39 traces and scores are saved in Phoenix. The older Groq run used different prompt and criteria versions, so the scores are not a controlled comparison. [Full results and response review](../results/gemini-3-5-flash-lite-run-2026-12-11.json) · [Model selection](../results/gemini-model-availability-2026-12-11.json).
 
 > [!NOTE]
 > **INVESTIGATION IN PROGRESS**

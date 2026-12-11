@@ -56,7 +56,7 @@ class TracingTests(unittest.TestCase):
         span = self.exporter.get_finished_spans()[0]
         self.assertEqual(span.attributes["llm.provider"], "gemini")
         self.assertEqual(span.attributes["llm.model_name"], configuration["model"])
-        self.assertEqual(json.loads(span.attributes["llm.invocation_parameters"]), {"max_tokens": 1800})
+        self.assertEqual(json.loads(span.attributes["llm.invocation_parameters"]), {"max_tokens": 1800, "reasoning_effort": "minimal"})
         self.assertEqual(result["trace_id"], f"{span.context.trace_id:032x}")
         self.assertNotIn(configuration["key"], span.to_json())
 

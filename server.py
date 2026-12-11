@@ -82,9 +82,10 @@ def main():
     parser.add_argument("--setup-key", action="store_true")
     parser.add_argument("--provider", choices=PROVIDERS, help="Select groq or gemini.")
     parser.add_argument("--model", help="Model identifier for the selected provider.")
+    parser.add_argument("--reasoning-effort", choices=("minimal", "low", "medium", "high"), help="Gemini thinking setting; defaults to minimal.")
     args = parser.parse_args()
     if args.setup_key:
-        configuration = load_configuration(args.provider, args.model)
+        configuration = load_configuration(args.provider, args.model, args.reasoning_effort)
         key = getpass.getpass(f"Paste your {provider_name(configuration)} API key (input hidden): ").strip()
         try:
             save_api_key(configuration["provider"], key)
@@ -92,7 +93,7 @@ def main():
             parser.error(str(error))
         print(f"Key saved locally in ignored .env. Run: python3 server.py --provider {configuration['provider']}")
         return
-    configuration = load_configuration(args.provider, args.model)
+    configuration = load_configuration(args.provider, args.model, args.reasoning_effort)
     if initialize_tracing():
         print("Phoenix tracing enabled: project gamedesk at http://127.0.0.1:6006")
     requirements = json.loads((ROOT / "requirements.json").read_text())

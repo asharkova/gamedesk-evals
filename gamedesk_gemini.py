@@ -9,7 +9,7 @@ from gamedesk_answers import ChatError
 
 
 API_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-DEFAULT_MODEL = "gemini-4-hydrogen"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 REQUEST_TIMEOUT_SECONDS = 45
 MAX_RESPONSE_BYTES = 262144

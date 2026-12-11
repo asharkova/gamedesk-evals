@@ -25,6 +25,7 @@ def generate_answer(question, scenario_context, configuration, requirements):
     trace_options = {"provider": "Gemini"} if provider == "gemini" else {}
     if provider == "gemini":
         payload["max_tokens"] = payload.pop("max_completion_tokens")
+        payload["reasoning_effort"] = configuration.get("reasoning_effort", "minimal")
     with trace_model_call(payload, PROMPT_VERSION, requirements["version"], **trace_options) as trace:
         started_at = time.monotonic()
 
@@ -64,9 +65,9 @@ def supported_model(configuration):
     return provider == "gemini" and bool(re.fullmatch(r"gemini-[a-z0-9][a-z0-9.-]*", model))
 
 
-def load_configuration(provider=None, model=None):
+def load_configuration(provider=None, model=None, reasoning_effort=None):
     path = ROOT / ".env"
-    allowed = {"GROQ_API_KEY", "GROQ_MODEL", "GEMINI_API_KEY", "GEMINI_MODEL", "GAMEDESK_PROVIDER"}
+    allowed = {"GROQ_API_KEY", "GROQ_MODEL", "GEMINI_API_KEY", "GEMINI_MODEL", "GEMINI_REASONING_EFFORT", "GAMEDESK_PROVIDER"}
     if path.exists():
         for line in path.read_text().splitlines():
             name, separator, value = line.partition("=")
@@ -78,8 +79,13 @@ def load_configuration(provider=None, model=None):
         raise ChatError("Choose provider groq or gemini.", 503)
     prefix = provider.upper()
     default = gamedesk_gemini.DEFAULT_MODEL if provider == "gemini" else DEFAULT_MODEL
-    return {"provider": provider, "key": os.environ.get(prefix + "_API_KEY", "").strip(),
-            "model": model or os.environ.get(prefix + "_MODEL", default).strip()}
+    configuration = {"provider": provider, "key": os.environ.get(prefix + "_API_KEY", "").strip(),
+                     "model": model or os.environ.get(prefix + "_MODEL", default).strip()}
+    if provider == "gemini":
+        configuration["reasoning_effort"] = reasoning_effort or os.environ.get("GEMINI_REASONING_EFFORT", "minimal").strip()
+    elif reasoning_effort is not None:
+        raise ChatError("Reasoning effort selection is supported only for Gemini.", 503)
+    return configuration
 
 
 def save_api_key(provider, key):
@@ -102,5 +108,7 @@ def _validate_configuration(configuration):
         raise ChatError("Choose provider groq or gemini.", 503)
     if not configuration["key"]:
         raise ChatError(f"Add your {provider_name(configuration)} key locally with: python3 server.py --provider {provider} --setup-key", 503)
+    if provider == "gemini" and configuration.get("reasoning_effort", "minimal") not in {"minimal", "low", "medium", "high"}:
+        raise ChatError("Choose Gemini reasoning effort minimal, low, medium, or high.", 503)
     if not supported_model(configuration):
         raise ChatError("Choose a supported model for the selected provider.", 503)
