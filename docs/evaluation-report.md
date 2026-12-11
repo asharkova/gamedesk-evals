@@ -15,11 +15,6 @@ The first three runs used GPT-OSS 20B (`openai/gpt-oss-20b`) via Groq. The Gemin
 | Both checks passed | 12/39 | 12/39 | 32/39 | 38/39 |
 | Model requests completed | 39/39 | 39/39 | 39/39 | 39/39 |
 
-Automated passes check the decision and required rule IDs, not factual correctness. Prompts and criteria changed between runs, so these scores are not a controlled model comparison.
-
-- **Groq:** Six of the third run’s seven mismatches passed separate correction checks. TC-38’s Groq check and the latest wording checks remain quota-blocked. [Third run](../results/third-run-2026-12-10.json) · [Corrections](../results/mismatch-fixes-2026-12-11.json).
-- **Gemini:** TC-05 was the only mismatch. It assumed a missing download status. After the fix, two separate checks passed; the original full-run score remains 38/39. [Full run and content review](../results/gemini-3-5-flash-lite-run-2026-12-11.json) · [TC-05 checks](../results/tc05-gemini-check-2026-12-11.json) · [Repeat](../results/tc05-gemini-repeat-20261211T163752Z-gamedesk-v47.json).
-
 ## First feedback loop
 
 <details>
