@@ -4,6 +4,10 @@ I’m building a small gaming-support assistant to learn how to test AI answers:
 
 The first version focuses on game and DLC refund questions using public PlayStation Store policies for Canada.
 
+**[Why I built GameDesk](docs/gamedesk-case-study.md)** · [PDF, 2 pages](docs/gamedesk-case-study.pdf)
+
+How I tested four models across 39 support scenarios, what the automated checks missed, and what I’d change before release.
+
 ## Test cases
 
 Find the evaluation scenarios in [cases.json](cases.json). Each case includes a question, an expected decision, relevant rule references, and creator attribution; some also include clarification requirements or claims the answer must avoid.
