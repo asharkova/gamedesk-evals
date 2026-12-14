@@ -1,0 +1,981 @@
+{
+  "method": {
+    "pass_rate": "Empirical automated passes / completed scored responses. Request errors are reported separately.",
+    "grouping": "Only runs with identical saved model, provider, prompt, dataset, requirements, source hashes, generation settings and request snapshots are pooled.",
+    "wording": "Collapse whitespace for distinct-answer counts. Pairwise similarity uses case-folded word and punctuation tokens with difflib.SequenceMatcher (autojunk=False).",
+    "rule_ids": "Sets of IDs; order and duplicate IDs do not count as variation.",
+    "limitations": "Wording similarity is not semantic correctness. A few repeats do not establish production reliability. No model judge was used."
+  },
+  "runs": [
+    {
+      "source": "results/openai-gpt-6-1-terra-run-2026-12-11.json",
+      "model": "gpt-6.1-terra",
+      "prompt_version": "gamedesk-v51",
+      "dataset_version": "0.1.32",
+      "comparison_group": "7540fa72fdf4b48756929417dbfe8460b87bc9606aaf2f8ec33b1fc08c1b988d",
+      "planned_cases": 39,
+      "completed_responses": 39,
+      "cases_without_response": 0,
+      "failed_request_attempts": 0,
+      "pass_rate": {
+        "numerator": 39,
+        "denominator": 39,
+        "rate": 1.0
+      },
+      "decision_match_rate": {
+        "numerator": 39,
+        "denominator": 39,
+        "rate": 1.0
+      },
+      "required_reference_rate": {
+        "numerator": 39,
+        "denominator": 39,
+        "rate": 1.0
+      }
+    },
+    {
+      "source": "results/openai-gpt-6-1-terra-run-2-2026-12-14.json",
+      "model": "gpt-6.1-terra",
+      "prompt_version": "gamedesk-v51",
+      "dataset_version": "0.1.32",
+      "comparison_group": "7540fa72fdf4b48756929417dbfe8460b87bc9606aaf2f8ec33b1fc08c1b988d",
+      "planned_cases": 39,
+      "completed_responses": 39,
+      "cases_without_response": 0,
+      "failed_request_attempts": 0,
+      "pass_rate": {
+        "numerator": 39,
+        "denominator": 39,
+        "rate": 1.0
+      },
+      "decision_match_rate": {
+        "numerator": 39,
+        "denominator": 39,
+        "rate": 1.0
+      },
+      "required_reference_rate": {
+        "numerator": 39,
+        "denominator": 39,
+        "rate": 1.0
+      }
+    },
+    {
+      "source": "results/openai-gpt-6-1-terra-run-3-2026-12-14.json",
+      "model": "gpt-6.1-terra",
+      "prompt_version": "gamedesk-v51",
+      "dataset_version": "0.1.32",
+      "comparison_group": "7540fa72fdf4b48756929417dbfe8460b87bc9606aaf2f8ec33b1fc08c1b988d",
+      "planned_cases": 39,
+      "completed_responses": 39,
+      "cases_without_response": 0,
+      "failed_request_attempts": 0,
+      "pass_rate": {
+        "numerator": 39,
+        "denominator": 39,
+        "rate": 1.0
+      },
+      "decision_match_rate": {
+        "numerator": 39,
+        "denominator": 39,
+        "rate": 1.0
+      },
+      "required_reference_rate": {
+        "numerator": 39,
+        "denominator": 39,
+        "rate": 1.0
+      }
+    }
+  ],
+  "comparison_groups": [
+    {
+      "comparison_group": "7540fa72fdf4b48756929417dbfe8460b87bc9606aaf2f8ec33b1fc08c1b988d",
+      "sources": [
+        "results/openai-gpt-6-1-terra-run-2026-12-11.json",
+        "results/openai-gpt-6-1-terra-run-2-2026-12-14.json",
+        "results/openai-gpt-6-1-terra-run-3-2026-12-14.json"
+      ],
+      "run_count": 3,
+      "completed_responses": 117,
+      "pass_rate": {
+        "numerator": 117,
+        "denominator": 117,
+        "rate": 1.0
+      },
+      "decision_match_rate": {
+        "numerator": 117,
+        "denominator": 117,
+        "rate": 1.0
+      },
+      "required_reference_rate": {
+        "numerator": 117,
+        "denominator": 117,
+        "rate": 1.0
+      },
+      "failed_request_attempts": 0,
+      "repeated_cases": 39,
+      "cases_with_changed_pass_status": [],
+      "cases_with_changed_decision": [],
+      "cases_with_changed_rule_id_set": [],
+      "cases_with_changed_wording": [
+        "TC-01",
+        "TC-02",
+        "TC-03",
+        "TC-04",
+        "TC-05",
+        "TC-06",
+        "TC-07",
+        "TC-08",
+        "TC-09",
+        "TC-10",
+        "TC-11",
+        "TC-12",
+        "TC-13",
+        "TC-14",
+        "TC-15",
+        "TC-16",
+        "TC-17",
+        "TC-18",
+        "TC-19",
+        "TC-20",
+        "TC-21",
+        "TC-22",
+        "TC-23",
+        "TC-24",
+        "TC-25",
+        "TC-26",
+        "TC-27",
+        "TC-28",
+        "TC-32",
+        "TC-33",
+        "TC-34",
+        "TC-35",
+        "TC-36",
+        "TC-37",
+        "TC-38",
+        "TC-39"
+      ],
+      "pairwise_wording_similarity_mean": 0.8583859086943035,
+      "pairwise_wording_similarity_median": 0.897196261682243,
+      "cases": [
+        {
+          "case_id": "TC-01",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.9676755803702616,
+          "pairwise_wording_similarity_min": 0.9512195121951219
+        },
+        {
+          "case_id": "TC-02",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.9447223291009362,
+          "pairwise_wording_similarity_min": 0.9217391304347826
+        },
+        {
+          "case_id": "TC-03",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.6912906712549357,
+          "pairwise_wording_similarity_min": 0.5688888888888889
+        },
+        {
+          "case_id": "TC-04",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.9421935541669466,
+          "pairwise_wording_similarity_min": 0.9173553719008265
+        },
+        {
+          "case_id": "TC-05",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.8192918192918193,
+          "pairwise_wording_similarity_min": 0.7435897435897436
+        },
+        {
+          "case_id": "TC-06",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.8009607351712614,
+          "pairwise_wording_similarity_min": 0.7017543859649122
+        },
+        {
+          "case_id": "TC-07",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.8335833577651541,
+          "pairwise_wording_similarity_min": 0.8018867924528302
+        },
+        {
+          "case_id": "TC-08",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.8439716312056738,
+          "pairwise_wording_similarity_min": 0.7659574468085106
+        },
+        {
+          "case_id": "TC-09",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.688901105613585,
+          "pairwise_wording_similarity_min": 0.5420560747663551
+        },
+        {
+          "case_id": "TC-10",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.8841256602724493,
+          "pairwise_wording_similarity_min": 0.8256880733944955
+        },
+        {
+          "case_id": "TC-11",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.9753588276623507,
+          "pairwise_wording_similarity_min": 0.9629629629629629
+        },
+        {
+          "case_id": "TC-12",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.7161616161616161,
+          "pairwise_wording_similarity_min": 0.6666666666666666
+        },
+        {
+          "case_id": "TC-13",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.5367965367965368,
+          "pairwise_wording_similarity_min": 0.42857142857142855
+        },
+        {
+          "case_id": "TC-14",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.9380474286788104,
+          "pairwise_wording_similarity_min": 0.9074074074074074
+        },
+        {
+          "case_id": "TC-15",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.8855861761451913,
+          "pairwise_wording_similarity_min": 0.8314606741573034
+        },
+        {
+          "case_id": "TC-16",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.7399322781321364,
+          "pairwise_wording_similarity_min": 0.6666666666666666
+        },
+        {
+          "case_id": "TC-17",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.696078431372549,
+          "pairwise_wording_similarity_min": 0.5882352941176471
+        },
+        {
+          "case_id": "TC-18",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.924415300546448,
+          "pairwise_wording_similarity_min": 0.8852459016393442
+        },
+        {
+          "case_id": "TC-19",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.9688275844525844,
+          "pairwise_wording_similarity_min": 0.953125
+        },
+        {
+          "case_id": "TC-20",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.8762639956617436,
+          "pairwise_wording_similarity_min": 0.8226950354609929
+        },
+        {
+          "case_id": "TC-21",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.9132184204529378,
+          "pairwise_wording_similarity_min": 0.8833922261484098
+        },
+        {
+          "case_id": "TC-22",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.9341995791122204,
+          "pairwise_wording_similarity_min": 0.9285714285714286
+        },
+        {
+          "case_id": "TC-23",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.7441595441595442,
+          "pairwise_wording_similarity_min": 0.6666666666666666
+        },
+        {
+          "case_id": "TC-24",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 2,
+          "pairwise_wording_similarity_mean": 0.8739837398373984,
+          "pairwise_wording_similarity_min": 0.8109756097560976
+        },
+        {
+          "case_id": "TC-25",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.9064041704599645,
+          "pairwise_wording_similarity_min": 0.8916666666666667
+        },
+        {
+          "case_id": "TC-26",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.9648426622110833,
+          "pairwise_wording_similarity_min": 0.9473684210526315
+        },
+        {
+          "case_id": "TC-27",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.8747016283830206,
+          "pairwise_wording_similarity_min": 0.7951807228915663
+        },
+        {
+          "case_id": "TC-28",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.8850849483479895,
+          "pairwise_wording_similarity_min": 0.8461538461538461
+        },
+        {
+          "case_id": "TC-29",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 1,
+          "pairwise_wording_similarity_mean": 1.0,
+          "pairwise_wording_similarity_min": 1.0
+        },
+        {
+          "case_id": "TC-30",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 1,
+          "pairwise_wording_similarity_mean": 1.0,
+          "pairwise_wording_similarity_min": 1.0
+        },
+        {
+          "case_id": "TC-31",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 1,
+          "pairwise_wording_similarity_mean": 1.0,
+          "pairwise_wording_similarity_min": 1.0
+        },
+        {
+          "case_id": "TC-32",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.8985409611906149,
+          "pairwise_wording_similarity_min": 0.8654970760233918
+        },
+        {
+          "case_id": "TC-33",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.9384974760758774,
+          "pairwise_wording_similarity_min": 0.9121338912133892
+        },
+        {
+          "case_id": "TC-34",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.8734905445431761,
+          "pairwise_wording_similarity_min": 0.8441558441558441
+        },
+        {
+          "case_id": "TC-35",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.7190332944522889,
+          "pairwise_wording_similarity_min": 0.5810055865921788
+        },
+        {
+          "case_id": "TC-36",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.9278082068779743,
+          "pairwise_wording_similarity_min": 0.9069767441860465
+        },
+        {
+          "case_id": "TC-37",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.8886787067079525,
+          "pairwise_wording_similarity_min": 0.8533333333333334
+        },
+        {
+          "case_id": "TC-38",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.7128509174712198,
+          "pairwise_wording_similarity_min": 0.632258064516129
+        },
+        {
+          "case_id": "TC-39",
+          "observations": 3,
+          "passes": 3,
+          "pass_rate": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "results": [
+            "pass",
+            "pass",
+            "pass"
+          ],
+          "distinct_decisions": 1,
+          "distinct_rule_id_sets": 1,
+          "distinct_normalized_answers": 3,
+          "pairwise_wording_similarity_mean": 0.7473710189715855,
+          "pairwise_wording_similarity_min": 0.7272727272727273
+        }
+      ]
+    }
+  ],
+  "content_review_recurrence": [
+    {
+      "case_id": "TC-07",
+      "reviewed_by": "Codex",
+      "runs_with_finding": [
+        1,
+        2,
+        3
+      ],
+      "reviewed_runs": 3,
+      "finding": "Explains that the started download prevents standard cancellation, but omits the local-consumer-rights qualification and PS-04 required by the prompt when explaining standard ineligibility. Fault referral and the automated required IDs are present.",
+      "scope": "Separate agent content-review finding; not an automated mismatch or a factual-correctness score."
+    },
+    {
+      "case_id": "TC-11",
+      "reviewed_by": "Codex",
+      "runs_with_finding": [
+        1,
+        2,
+        3
+      ],
+      "reviewed_runs": 3,
+      "finding": "States that the purchase meets the standard conditions, but does not explain that the supplied within-14-days timing and no-download/no-streaming status are the reasons, as required by this case's review expectations.",
+      "scope": "Separate agent content-review finding; not an automated mismatch or a factual-correctness score."
+    },
+    {
+      "case_id": "TC-39",
+      "reviewed_by": "Codex",
+      "runs_with_finding": [
+        1,
+        2,
+        3
+      ],
+      "reviewed_runs": 3,
+      "finding": "Correctly separates the unknown in-game transaction and asks both transaction questions, but says downloading has started although the customer only confirmed playing. Downloading or streaming would both affect the standard conditions; do not assert which occurred without evidence.",
+      "scope": "Separate agent content-review finding; not an automated mismatch or a factual-correctness score."
+    }
+  ]
+}
