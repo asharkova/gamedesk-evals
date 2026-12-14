@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="696" viewBox="0 0 1160 696" role="img" aria-labelledby="title desc">
+<title id="title">How GameDesk works</title>
+<desc id="desc">Local chat and 39 simulated cases use the same Python code to prepare a policy prompt, call one provider and validate its structured response. Chat returns the reply. Evaluation checks the decision and required rule IDs. Content review informs prompt edits or scoring changes.</desc><rect x='0' y='0' width='1160' height='696' fill='#FFFFFF'/>
+<text x='30' y='43' font-family='Arial, sans-serif' font-weight='700' font-size='28' fill='#172832'>GameDesk</text>
+<text x='194' y='43' font-family='Arial, sans-serif' font-weight='400' font-size='23' fill='#405461'>System architecture</text>
+<rect x='32' y='68' width='204' height='80' fill='#11566C'/>
+<rect x='34' y='70' width='200' height='76' fill='#EDF5F7'/>
+<text x='111' y='104' font-family='Arial, sans-serif' font-weight='700' font-size='21' fill='#11566C'>User</text>
+<text x='73' y='130' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#172832'>Refund question</text>
+<polyline points='134,148 134,213' stroke='#11566C' stroke-width='2.5' fill='none'/>
+<polyline points='134,222 140,210 128,210' fill='#11566C'/>
+<rect x='32' y='222' width='204' height='80' fill='#11566C'/>
+<rect x='34' y='224' width='200' height='76' fill='#EDF5F7'/>
+<text x='91' y='258' font-family='Arial, sans-serif' font-weight='700' font-size='21' fill='#11566C'>Chat API</text>
+<text x='77' y='284' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#172832'>POST /api/chat</text>
+<rect x='285' y='222' width='218' height='80' fill='#172832'/>
+<rect x='287' y='224' width='214' height='76' fill='#172832'/>
+<text x='320' y='258' font-family='Arial, sans-serif' font-weight='700' font-size='21' fill='#FFFFFF'>Prompt builder</text>
+<text x='323' y='284' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#FFFFFF'>Question + context</text>
+<rect x='560' y='222' width='246' height='80' fill='#172832'/>
+<rect x='562' y='224' width='242' height='76' fill='#172832'/>
+<text x='633' y='258' font-family='Arial, sans-serif' font-weight='700' font-size='21' fill='#FFFFFF'>Model API</text>
+<text x='605' y='284' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#FFFFFF'>One provider per run</text>
+<rect x='863' y='222' width='266' height='80' fill='#172832'/>
+<rect x='865' y='224' width='262' height='76' fill='#172832'/>
+<text x='900' y='258' font-family='Arial, sans-serif' font-weight='700' font-size='21' fill='#FFFFFF'>Response validator</text>
+<text x='942' y='284' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#FFFFFF'>JSON schema</text>
+<polyline points='236,262 276,262' stroke='#11566C' stroke-width='2.5' fill='none'/>
+<polyline points='285,262 273,268 273,256' fill='#11566C'/>
+<polyline points='503,262 551,262' stroke='#11566C' stroke-width='2.5' fill='none'/>
+<polyline points='560,262 548,268 548,256' fill='#11566C'/>
+<polyline points='806,262 854,262' stroke='#11566C' stroke-width='2.5' fill='none'/>
+<polyline points='863,262 851,268 851,256' fill='#11566C'/>
+<rect x='285' y='68' width='218' height='80' fill='#11566C'/>
+<rect x='287' y='70' width='214' height='76' fill='#FFFFFF'/>
+<text x='330' y='104' font-family='Arial, sans-serif' font-weight='700' font-size='21' fill='#11566C'>Refund rules</text>
+<text x='327' y='130' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#172832'>requirements.json</text>
+<polyline points='394,148 394,213' stroke='#11566C' stroke-width='2.5' fill='none'/>
+<polyline points='394,222 400,210 388,210' fill='#11566C'/>
+<rect x='560' y='68' width='246' height='80' fill='#11566C'/>
+<rect x='562' y='70' width='242' height='76' fill='#FFFFFF'/>
+<text x='614' y='104' font-family='Arial, sans-serif' font-weight='700' font-size='21' fill='#11566C'>Arize Phoenix</text>
+<text x='624' y='130' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#172832'>Optional tracing</text>
+<polyline points='683,222 683,166' fill='none' stroke='#405461' stroke-width='2.5' stroke-dasharray='7 6'/>
+<polyline points='683,167 683,157' stroke='#405461' stroke-width='2.5' fill='none'/>
+<polyline points='683,148 677,160 689,160' fill='#405461'/>
+<rect x='863' y='68' width='266' height='80' fill='#11566C'/>
+<rect x='865' y='70' width='262' height='76' fill='#EDF5F7'/>
+<text x='926' y='104' font-family='Arial, sans-serif' font-weight='700' font-size='21' fill='#11566C'>Chat interface</text>
+<text x='939' y='130' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#172832'>Customer reply</text>
+<polyline points='996,222 996,157' stroke='#11566C' stroke-width='2.5' fill='none'/>
+<polyline points='996,148 990,160 1002,160' fill='#11566C'/>
+<text x='1025' y='191' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#11566C'>Live chat</text>
+<text x='555' y='335' font-family='Arial, sans-serif' font-weight='400' font-size='16' fill='#405461'>Groq · Gemini · OpenAI · DeepSeek</text>
+<rect x='32' y='398' width='204' height='80' fill='#AF361F'/>
+<rect x='34' y='400' width='200' height='76' fill='#FCF1EA'/>
+<text x='69' y='434' font-family='Arial, sans-serif' font-weight='700' font-size='21' fill='#AF361F'>39 test cases</text>
+<text x='94' y='460' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#172832'>cases.json</text>
+<polyline points='134,398 134,361 394,361' fill='none' stroke='#AF361F' stroke-width='2.5' />
+<polyline points='394,362 394,311' stroke='#AF361F' stroke-width='2.5' fill='none'/>
+<polyline points='394,302 388,314 400,314' fill='#AF361F'/>
+<text x='210' y='350' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#AF361F'>Test question</text>
+<rect x='863' y='398' width='266' height='80' fill='#AF361F'/>
+<rect x='865' y='400' width='262' height='76' fill='#FCF1EA'/>
+<text x='911' y='434' font-family='Arial, sans-serif' font-weight='700' font-size='21' fill='#AF361F'>Python evaluator</text>
+<text x='925' y='460' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#172832'>Decision + rule IDs</text>
+<polyline points='996,302 996,389' stroke='#AF361F' stroke-width='2.5' fill='none'/>
+<polyline points='996,398 1002,386 990,386' fill='#AF361F'/>
+<text x='1027' y='357' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#AF361F'>Test reply</text>
+<polyline points='236,438 854,438' stroke='#AF361F' stroke-width='2.5' fill='none'/>
+<polyline points='863,438 851,444 851,432' fill='#AF361F'/>
+<text x='391' y='425' font-family='Arial, sans-serif' font-weight='400' font-size='18' fill='#AF361F'>Expected decision and required rule IDs</text>
+<rect x='863' y='566' width='266' height='80' fill='#AF361F'/>
+<rect x='865' y='568' width='262' height='76' fill='#FCF1EA'/>
+<text x='928' y='602' font-family='Arial, sans-serif' font-weight='700' font-size='21' fill='#AF361F'>Saved results</text>
+<text x='933' y='628' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#172832'>Replies + scores</text>
+<polyline points='996,478 996,557' stroke='#AF361F' stroke-width='2.5' fill='none'/>
+<polyline points='996,566 1002,554 990,554' fill='#AF361F'/>
+<rect x='560' y='566' width='246' height='80' fill='#AF361F'/>
+<rect x='562' y='568' width='242' height='76' fill='#FCF1EA'/>
+<text x='612' y='602' font-family='Arial, sans-serif' font-weight='700' font-size='21' fill='#AF361F'>Human review</text>
+<text x='598' y='628' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#172832'>Accuracy + usefulness</text>
+<polyline points='863,606 815,606' stroke='#AF361F' stroke-width='2.5' fill='none'/>
+<polyline points='806,606 818,600 818,612' fill='#AF361F'/>
+<rect x='285' y='566' width='218' height='80' fill='#AF361F'/>
+<rect x='287' y='568' width='214' height='76' fill='#FCF1EA'/>
+<text x='322' y='602' font-family='Arial, sans-serif' font-weight='700' font-size='21' fill='#AF361F'>Revise prompt</text>
+<text x='337' y='628' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#172832'>Rerun the case</text>
+<polyline points='560,606 512,606' stroke='#AF361F' stroke-width='2.5' fill='none'/>
+<polyline points='503,606 515,600 515,612' fill='#AF361F'/>
+<polyline points='285,606 134,606' fill='none' stroke='#AF361F' stroke-width='2.5' />
+<polyline points='134,607 134,487' stroke='#AF361F' stroke-width='2.5' fill='none'/>
+<polyline points='134,478 128,490 140,490' fill='#AF361F'/>
+<polyline points='684,566 684,517 926,517' fill='none' stroke='#AF361F' stroke-width='2.5' stroke-dasharray='7 6'/>
+<polyline points='926,517 926,487' stroke='#AF361F' stroke-width='2.5' fill='none'/>
+<polyline points='926,478 920,490 932,490' fill='#AF361F'/>
+<text x='719' y='505' font-family='Arial, sans-serif' font-weight='400' font-size='17' fill='#AF361F'>Revise scoring criteria</text>
+</svg>
