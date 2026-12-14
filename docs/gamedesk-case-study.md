@@ -1,4 +1,4 @@
-# Why I built GameDesk
+# What my QA experience taught me about testing AI chatbots
 
 *GameDesk · Anna Sharkova · December 2026*
 
