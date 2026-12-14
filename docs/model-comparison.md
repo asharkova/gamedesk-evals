@@ -1,8 +1,8 @@
 # Model comparison
 
-Updated December 11, 2026 · 39 test cases per run
+Updated December 14, 2026 · 39 test cases per run
 
-![Automated pass rates: GPT-OSS 20B via Groq scored 30.8%, 30.8%, and 82.1%; Gemini 3.5 Flash-Lite scored 97.4%, 100%, and 97.4%; DeepSeek Flash scored 100% in all three runs.](assets/model-pass-rates.png)
+![Automated pass rates: Groq scored 30.8%, 30.8%, and 82.1%; Gemini scored 97.4%, 100%, and 97.4%; DeepSeek scored 100% in all three runs; GPT-6.1 Terra via OpenAI scored 100% in one full run.](assets/model-pass-rates.png)
 
 ## Pass rates
 
@@ -13,10 +13,17 @@ A pass requires the expected decision and all required rule IDs.
 | GPT-OSS 20B via Groq | 12/39 (30.8%) | 12/39 (30.8%) | 32/39 (82.1%) |
 | Gemini 3.5 Flash-Lite | 38/39 (97.4%) | 39/39 (100%) | 38/39 (97.4%) |
 | DeepSeek Flash | 39/39 (100%) | 39/39 (100%) | 39/39 (100%) |
+| GPT-6.1 Terra via OpenAI | 39/39 (100%) | — | — |
 
-Prompts and criteria changed across historical runs. Gemini runs 2–3 share one prompt and criteria; DeepSeek runs 2–3 share another frozen prompt and criteria. These pairs use different prompts, so the chart is a record of run sequences, not a controlled model comparison.
+Prompts and criteria changed across historical runs. Gemini runs 2–3 share one prompt and criteria; DeepSeek runs 2–3 share another frozen prompt and criteria. OpenAI used a later prompt after the TC-27 and TC-34 fixes. The chart records run sequences with different prompt and criteria snapshots, not a controlled model comparison.
 
 DeepSeek run 1 predates the four-case and TC-26 link fixes. Runs 2–3 used the same prompt with thinking disabled and JSON-mode output. All 78 new response traces and their scores are verified in Phoenix. Run 3 resumed after one connection reset; the failed attempt was retained and completed answers were not regenerated.
+
+## OpenAI first run
+
+GPT-6.1 Terra completed all 39 cases with reasoning disabled. All decisions and required rule IDs matched, with no failed requests or retries. The 39 Phoenix traces, token counts, and separate automated-score and content-review annotations are verified.
+
+Content review found three gaps despite the automated passes: TC-07 omitted the local-rights qualification when explaining standard ineligibility; TC-11 asserted eligibility without explaining the timing and unused-status conditions; TC-39 assumed downloading from the statement that the customer played. These findings are saved with the full answers. One run does not measure response variability.
 
 ## DeepSeek response variability
 
@@ -55,7 +62,8 @@ Wording variation does not establish a factual error. The automated checks do no
 
 ## Evidence
 
-- [Evaluation report](evaluation-report.md) — Groq, Gemini, and DeepSeek results.
+- [Evaluation report](evaluation-report.md) — Groq, Gemini, DeepSeek, and OpenAI results.
+- [OpenAI full run](../results/openai-gpt-6-1-terra-run-2026-12-11.json) — all 39 answers, checks, content findings, token usage, and verified Phoenix trace IDs.
 - [Latest TC-34 check](../results/tc34-deepseek-clarification-check-2026-12-11.json) — concise missing-fact questions without a regional link or corrective praise wording.
 - [Latest TC-27 check](../results/tc27-deepseek-context-check-2026-12-11.json) — asks only missing purchase timing and download/streaming status.
 - [Latest TC-26 check](../results/tc26-deepseek-region-check-2026-12-11.json) — clarification without an early regional link.

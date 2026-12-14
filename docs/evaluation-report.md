@@ -1,4 +1,4 @@
-# GameDesk Evaluation Report (Work in Progress) · Updated December 11, 2026
+# GameDesk Evaluation Report (Work in Progress) · Updated December 14, 2026
 
 ## EVALUATION GOAL
 
@@ -8,18 +8,20 @@ Test whether GameDesk gives accurate refund guidance and asks for missing purcha
 
 The first three runs used GPT-OSS 20B (`openai/gpt-oss-20b`) via Groq. All three Gemini runs used `gemini-3.5-flash-lite` with minimal reasoning. Gemini runs 2 and 3 include the TC-05 fix.
 
-| Measure | First run · GPT-OSS 20B | Second run · GPT-OSS 20B | Third run · GPT-OSS 20B | Gemini run 1 | Gemini run 2 | Gemini run 3 | DeepSeek run 1 | DeepSeek run 2 | DeepSeek run 3 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Expected decision matched | 29/39 | 27/39 | 37/39 | 38/39 | 39/39 | 38/39 | 39/39 | 39/39 | 39/39 |
-| All required rule IDs present | 16/39 | 14/39 | 32/39 | 38/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 |
-| Both checks passed | 12/39 | 12/39 | 32/39 | 38/39 | 39/39 | 38/39 | 39/39 | 39/39 | 39/39 |
-| Model requests completed | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 |
+| Measure | First run · GPT-OSS 20B | Second run · GPT-OSS 20B | Third run · GPT-OSS 20B | Gemini run 1 | Gemini run 2 | Gemini run 3 | DeepSeek run 1 | DeepSeek run 2 | DeepSeek run 3 | OpenAI · GPT-6.1 Terra |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Expected decision matched | 29/39 | 27/39 | 37/39 | 38/39 | 39/39 | 38/39 | 39/39 | 39/39 | 39/39 | 39/39 |
+| All required rule IDs present | 16/39 | 14/39 | 32/39 | 38/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 |
+| Both checks passed | 12/39 | 12/39 | 32/39 | 38/39 | 39/39 | 38/39 | 39/39 | 39/39 | 39/39 | 39/39 |
+| Model requests completed | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 | 39/39 |
 
 Gemini results: [Run 1](../results/gemini-3-5-flash-lite-run-2026-12-11.json) · [Run 2](../results/gemini-3-5-flash-lite-run-2-2026-12-11.json) · [Run 3](../results/gemini-3-5-flash-lite-run-3-2026-12-11.json) · [Per-case comparison](../results/gemini-three-run-summary-2026-12-11.json). Run 3’s TC-03 asked about streaming even though the customer had already confirmed it.
 
 DeepSeek Flash (`deepseek-flash`, thinking disabled) passed 39/39 automated checks in each of its three runs. Run 1 predates the recent fixes; runs 2–3 shared a frozen prompt and criteria. All 78 new traces are verified in Phoenix. One connection reset was retained and retried without regenerating completed answers. Content review found issues in the full runs; a separate TC-34 correction check later removed its early Canadian link. [Run 1](../results/deepseek-flash-run-2026-12-11.json) · [Run 2](../results/deepseek-flash-run-2-2026-12-11.json) · [Run 3](../results/deepseek-flash-run-3-2026-12-11.json) · [Model comparison and variability](model-comparison.md).
 
 The earlier [four-case corrections](../results/deepseek-four-corrections-2026-12-11.json) and [TC-26 link check](../results/tc26-deepseek-region-check-2026-12-11.json) remain separate from the full-run scores.
+
+OpenAI GPT-6.1 Terra completed 39/39 cases with reasoning disabled after the TC-27 and TC-34 fixes. All automated checks passed, with no request failures or retries, and all 39 traces are verified in Phoenix. Content review found gaps in TC-07, TC-11, and TC-39. [Full answers, review notes, usage, and trace IDs](../results/openai-gpt-6-1-terra-run-2026-12-11.json). This single run does not establish response variability or a controlled comparison with the earlier model runs.
 
 ### Gemini pass rates and variability
 
