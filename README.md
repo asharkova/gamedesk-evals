@@ -4,6 +4,8 @@ I built a support chatbot to learn how to evaluate AI responses. GameDesk answer
 
 **[What my QA experience taught me about testing AI chatbots](docs/gamedesk-case-study.md)** · [Two-page PDF](docs/gamedesk-case-study.pdf)
 
+![GameDesk architecture showing how chat and test cases share a model pipeline, then branch into user replies and evaluation with human review.](docs/assets/gamedesk-architecture.svg)
+
 ## What I found
 
 **All 117 replies from GPT-6.1 Terra passed my Python checks** for the expected decision and required policy references.
